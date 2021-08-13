@@ -5,122 +5,135 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profile Page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="header">
         <div class="container">
-           <div class="nav-links">
-                <a href="#" class="nav-title">Profile</a>
-                <a href="#" class="nav-link">Home</a>
-                <a href="#" class="nav-link active">My Profile</a>
-                <a href="#" class="nav-link">Find Connections</a>
-           </div>
-           <div class="sign-out">
-                <span><a href="#" class="btn">Sign Out</a></span>
-           </div>
+            <div class="nav-bar">
+                <span class="nav">
+                    <h1>Profile</h1>
+                    <ul class="nav-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#" class="active">My Profile</a></li>
+                        <li><a href="#">Find Connections</a></li>
+                    </ul>
+                </span>
+                <button class="btn">Sign Out</button>
+            </div>
         </div>
     </div>
-    <div class="main-content">
+
+    <div class="body">
         <div class="container">
-            <div class="col-1">
-                <div class="user-card">
-                    <div class="user-banner">
-                        <img src="images/jane-m.jpg" class="user-picture" alt="profile picture of jane">
+            <div class="row">
+                <div class="col-2">
+                    <div class="card">
+                        <div class="banner">
+                            <img src="images/jane-m.jpg" class="profile-pic" alt="user profile picture">
+                        </div>
+                        <div class="card-body" id="user-details">
+                            <h1>Jane Doe</h1>
+                            <h3>
+                                <img src="icons/map-marker.png" class="icon" alt="map marker icon">
+                                Seattle
+                            </h3>
+                            <p>Developer | Engineer | Problem Solver<br>Master of shadows and the Internet!</p>
+                            <h3>
+                                <a href="#"><img src="icons/gear.png" class="icon" alt="gear icon"></a>
+                                <a href="#">edit profile</a>
+                            </h3>
+                        </div>
                     </div>
-                    <div class="user-content">
-                        <div class="user-name">Jane Doe</div>
-                        <div class="user-location">
-                            <img src="icons/map-marker.png" class="icon" alt="map icon">
-                            <span>Seattle</span>
+
+                    <div class="card">
+                        <div class="card-header education">
+                            Education
                         </div>
-                        <div class="user-description">
-                            Developer | Engineer | Problem Solver<br>
-                            Master of shadows and the Internet!
+                        <div class="card-body">
+                            <h3>Coding Dojo - Full Stack Bootcamp</h3>
+                            <h4>Dec 2019 - Mar 2020</h4>
+                            <p>Triple black belt in Python, MERN, and C#...</p>
+                            <br>
+                            <h3>Coding Dojo High School</h3>
+                            <h4>Aug 2015 - Jun 2019</h4>
+                            <p>All the essentials to get a high school diploma.
+                                Took "Intro to Web Fundamentals" my senior year.</p>
                         </div>
-                        <div class="edit-profile">
-                            <img src="icons/gear.png" class="icon" alt="gear icon">
-                            <span><a href="#">edit profile</a></span>
+                    </div>
+                </div> 
+
+                <div class="col-1">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="connection-number">2</span>
+                            Connection Requests
+                        </div>
+                        <div class="card-body">
+                            <div class="connection-names">
+                                <span class="connection-name">
+                                    <img src="images/todd-s.jpg" alt="todd profile pic" class="profile-pic-small">
+                                    <h3>Todd E</h3>
+                                </span>
+                                <span class="request-icons">
+                                    <img src="icons/accept-circle.png" alt="accept icon" class="icon-med">
+                                    <img src="icons/close-circle.png" alt="deny icon" class="icon-med">
+                                </span>
+                            </div>
+                            <div class="connection-names">
+                                <span class="connection-name">
+                                    <img src="images/phil-s.jpg" alt="phil profile pic" class="profile-pic-small">
+                                    <h3>Phil K</h3>
+                                </span>
+                                <span class="request-icons">
+                                    <img src="icons/accept-circle.png" alt="accept icon" class="icon-med">
+                                    <img src="icons/close-circle.png" alt="deny icon" class="icon-med">
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="connection-number">500+</span>
+                            Your Connections
+                        </div>
+                        <div class="card-body">
+                            <div class="connection-names">
+                                <span class="connection-name">
+                                    <img src="images/adrien-s.jpg" alt="adrien profile pic" class="profile-pic-small">
+                                    <h3>Adrien D</h3>
+                                </span>
+                            </div>
+                            <div class="connection-names">
+                                <span class="connection-name">
+                                    <img src="images/anne-s.jpg" alt="anne profile pic" class="profile-pic-small">
+                                    <h3>Anne J</h3>
+                                </span>
+                            </div>
+                            <div class="connection-names">
+                                <span class="connection-name">
+                                    <img src="images/alayne-s.jpg" alt="alayne profile pic" class="profile-pic-small">
+                                    <h3>Alayne T</h3>
+                                </span>
+                            </div>
+                            <div class="connection-names">
+                                <span class="connection-name">
+                                    <img src="images/arry-s.jpg" alt="arry profile pic" class="profile-pic-small">
+                                    <h3>Arry Y</h3>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <a href="#"><h3>View More</h3></a>
                         </div>
                     </div>
                 </div>
-                <div class="education-block">
-                    <div class="education-banner">
-                        <span class="center">Education</span>
-                    </div>
-                    <div class="education-content">
-                        <div class="education-entry">
-                            <div class="education-school">Coding Dojo - Full Stack Bootcamp</div>
-                            <div class="education-years">Dec 2019 - Mar 2020</div>
-                            <div class="education-description">Triple black belt in Python, MERN, and C#...</div>
-                        </div>
-                        <div class="education-entry">
-                            <div class="education-school">Coding Dojo High School</div>
-                            <div class="education-years">Aug 2015 - June 2019</div>
-                            <div class="education-description">All the essentials to get a high school diploma.<br>
-                            Took "Intro to Web Fundamentals" my senior year.</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-2">
-                <div class="connection-requests">
-                    <div class="connection-requests-banner">
-                        <div class="connection-requests-number">2</div>
-                        <div class="connection-requests-title">Connection Requests</div>
-                    </div>
-                    <div class="connection-requests-content">
-                        <div class="connection-requests-names">
-                            <div class="connection-request-name">
-                                <div class="name-plate">
-                                    <img src="images/todd-s.jpg" class="connection-pic" alt="profile picture of Todd">
-                                    <div class="connection-name">Todd E</div>
-                                </div>
-                                <div class="request-icons">
-                                    <img src="icons/accept-circle.png" class="request-icon">
-                                    <img src="icons/close-circle.png" class="request-icon">
-                                </div>
-                            </div>
-                            <div class="connection-request-name">
-                                <div class="name-plate">
-                                    <img src="images/phil-s.jpg" class="connection-pic" alt="profile picture of Todd">
-                                    <div class="connection-name">Phil K</div>
-                                </div>
-                                <div class="request-icons">
-                                    <img src="icons/accept-circle.png" class="request-icon">
-                                    <img src="icons/close-circle.png" class="request-icon">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="your-connections">
-                    <div class="your-connections-banner">
-                        <div class="your-connections-number">500+</div>
-                        <div class="your-connections-title">Your Connections</div>
-                    </div>
-                    <div class="your-connections-content">
-                        <div class="your-connection-names">
-                            <div class="name-plate">
-                                <img src="images/adrien-s.jpg" class="connection-pic" alt="profile picture of Todd">
-                                <div class="connection-name">Adrien D</div>
-                            </div>
-                            <div class="name-plate">
-                                <img src="images/anne-s.jpg" class="connection-pic" alt="profile picture of Todd">
-                                <div class="connection-name">Anne J</div>
-                            </div>
-                            <div class="name-plate">
-                                <img src="images/alayne-s.jpg" class="connection-pic" alt="profile picture of Todd">
-                                <div class="connection-name">Alayne T</div>
-                            </div>
-                            <div class="name-plate">
-                                <img src="images/arry-s.jpg" class="connection-pic" alt="profile picture of Todd">
-                                <div class="connection-name">Arry Y</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="your-connections-view-more"><a href="#">View More</a></div>
-                </div>
+
+
             </div>
         </div>
     </div>
