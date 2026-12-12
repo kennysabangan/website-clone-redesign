@@ -15,18 +15,18 @@ const SITE_URL = "https://kenneth-website-redesign.vercel.app";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Website Clone & Redesign Demo | Kenneth Sabangan",
+    default: "Website Cloning & Redesign in Custom Code | Kenneth Sabangan",
     template: "%s | Kenneth Sabangan",
   },
   description:
-    "A before-and-after website redesign case study by Kenneth Sabangan: a dated 2010 restaurant site rebuilt as a fast, mobile-first, conversion-focused Next.js site.",
+    "Website cloning and redesign in custom code (Next.js) by Kenneth Sabangan: fast, responsive, SEO-ready, no page builders. See a before/after restaurant redesign and a pixel-faithful marketing page clone.",
   authors: [{ name: "Kenneth Sabangan", url: "https://github.com/kennysabangan" }],
   openGraph: {
     type: "website",
     url: SITE_URL,
-    title: "Website Clone & Redesign Demo | Kenneth Sabangan",
+    title: "Website Cloning & Redesign in Custom Code | Kenneth Sabangan",
     description:
-      "See a dated 2010 small-business website transformed into a modern, conversion-focused site. Interactive before/after slider and audit scores.",
+      "Fast, responsive, SEO-ready Next.js sites with no page builders. Before/after redesign and a pixel-faithful clone with a measured pixel match.",
     images: [{ url: "/images/compare/after-desktop.jpg", width: 1440, height: 900 }],
   },
 };

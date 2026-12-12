@@ -1,6 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import CompareSlider from "@/components/landing/CompareSlider";
 import { audit, type Scores } from "@/lib/audit";
+import { cloneMatch } from "@/lib/clone-match";
 
 const EMAIL = "hello@scalesolving.com";
 const MAILTO = `mailto:${EMAIL}?subject=Website%20redesign%20project`;
@@ -93,6 +95,33 @@ const changes = [
   },
 ];
 
+const USE_CASES: [string, string][] = [
+  [
+    "Clone my site into custom code",
+    "Move an existing site off a page builder or old theme into fast, maintainable Next.js, matching the current look.",
+  ],
+  [
+    "Redesign my outdated website",
+    "Modernize a dated small-business site with a mobile-first layout, clear calls to action and trust signals.",
+  ],
+  [
+    "Turn a Figma file or screenshot into a website",
+    "Pixel-faithful build from your design, responsive at every screen size and ready to deploy.",
+  ],
+  [
+    "Fix a slow site and Core Web Vitals",
+    "Image optimization, lighter code and better loading so pages pass Lighthouse and keep visitors.",
+  ],
+  [
+    "Make my site mobile-friendly",
+    "No sideways scrolling, readable text and tap-friendly buttons on every phone.",
+  ],
+  [
+    "Landing page for ads or a launch",
+    "One focused page with a booking, quote or lead form, SEO metadata and analytics wired up.",
+  ],
+];
+
 const steps = [
   {
     n: "01",
@@ -124,9 +153,10 @@ export default function Home() {
             <span className="truncate font-semibold tracking-tight">Kenneth Sabangan</span>
           </Link>
           <div className="hidden items-center gap-7 text-sm font-medium text-muted md:flex">
-            <a href="#compare" className="hover:text-ink">Compare</a>
+            <a href="#redesign" className="hover:text-ink">Redesign</a>
+            <a href="#clone" className="hover:text-ink">Clone</a>
             <a href="#scores" className="hover:text-ink">Scores</a>
-            <a href="#changes" className="hover:text-ink">What changed</a>
+            <a href="#use-cases" className="hover:text-ink">Use cases</a>
             <a href="#about" className="hover:text-ink">About</a>
           </div>
           <a
@@ -148,16 +178,90 @@ export default function Home() {
           <div className="relative mx-auto max-w-4xl px-4 pt-16 pb-12 text-center sm:px-6 sm:pt-24">
             <p className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-sm font-medium text-muted ring-1 ring-slate-200">
               <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
-              Case study · Website clone &amp; redesign
+              Kenneth Sabangan · Next.js developer
             </p>
             <h1 className="mt-6 text-[2.5rem] leading-[1.08] font-semibold tracking-tight text-balance sm:text-6xl">
-              From a 2010 website to a site that <span className="text-brand">fills tables</span>.
+              Website cloning and redesign in <span className="text-brand">custom code</span>.
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-muted">
+              Fast, responsive, SEO-ready Next.js sites. No page builders. Below are two working showcases: a dated
+              restaurant site redesigned to win bookings, and a pixel-faithful clone of a marketing page.
+            </p>
+            <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+              <a
+                href="#redesign"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-brand px-6 py-3 font-semibold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-dark"
+              >
+                See the redesign
+              </a>
+              <Link
+                href="/clone/compare"
+                prefetch={false}
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 py-3 font-semibold text-ink ring-1 ring-slate-300 transition hover:ring-slate-400"
+              >
+                See the pixel-faithful clone
+              </Link>
+            </div>
+          </div>
+
+          <div className="relative mx-auto grid max-w-6xl gap-5 px-4 pb-20 sm:px-6 md:grid-cols-2">
+            {[
+              {
+                href: "#redesign",
+                n: "Showcase 1",
+                title: "Before/after redesign",
+                text: "A 2010 restaurant site rebuilt for speed, mobile and bookings.",
+                img: "/images/compare/after-desktop.jpg",
+                alt: "Preview of the redesigned Ferraro's Trattoria website",
+                h: 900,
+              },
+              {
+                href: "#clone",
+                n: "Showcase 2",
+                title: "Pixel-faithful clone",
+                text: `A marketing page rebuilt in Next.js with a ${cloneMatch.desktop.match.toFixed(1)}% measured pixel match.`,
+                img: "/images/clone-compare/clone-desktop.jpg",
+                alt: "Preview of the Fieldhouse Workspace clone",
+                h: cloneMatch.desktop.cloneHeight,
+              },
+            ].map((c) => (
+              <a
+                key={c.n}
+                href={c.href}
+                className="group min-w-0 overflow-hidden rounded-3xl bg-white text-left ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-900/10"
+              >
+                <div className="relative aspect-[16/9] overflow-hidden border-b border-slate-200 bg-slate-50">
+                  <Image
+                    src={c.img}
+                    alt={c.alt}
+                    width={1440}
+                    height={c.h}
+                    sizes="(min-width: 1152px) 560px, (min-width: 768px) 50vw, 100vw"
+                    className="absolute inset-x-0 top-0 h-auto w-full"
+                  />
+                </div>
+                <div className="p-6">
+                  <p className="text-xs font-semibold tracking-wide text-brand uppercase">{c.n}</p>
+                  <h2 className="mt-1 text-xl font-semibold">{c.title}</h2>
+                  <p className="mt-1 text-muted">{c.text}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        {/* Showcase 1: redesign */}
+        <section id="redesign" className="scroll-mt-20 border-t border-slate-200 pt-20">
+          <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
+            <p className="text-sm font-semibold tracking-wide text-brand uppercase">Showcase 1 · Redesign</p>
+            <h2 className="mt-3 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+              From a 2010 website to a site that fills tables.
+            </h2>
+            <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-pretty text-muted">
               I recreated a dated website for a fictional family restaurant, then rebuilt it as a fast, mobile-first
               site designed to turn visitors into bookings. Both versions are real, working pages.
             </p>
-            <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <Link
                 href="/after"
                 className="inline-flex min-h-12 items-center justify-center rounded-full bg-brand px-6 py-3 font-semibold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-dark"
@@ -197,8 +301,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Compare */}
-        <section id="compare" className="scroll-mt-20 px-4 pb-24 sm:px-6">
+        {/* Before/after slider */}
+        <section id="compare" className="scroll-mt-20 px-4 pt-12 pb-24 sm:px-6">
           <CompareSlider />
         </section>
 
@@ -299,6 +403,90 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Showcase 2: clone */}
+        <section id="clone" className="scroll-mt-20 bg-slate-50 py-24">
+          <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.15fr]">
+            <div className="min-w-0">
+              <p className="text-sm font-semibold tracking-wide text-brand uppercase">Showcase 2 · Pixel-faithful clone</p>
+              <h2 className="mt-3 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+                Your design, rebuilt in clean Next.js.
+              </h2>
+              <p className="mt-5 text-lg leading-relaxed text-muted">
+                I took a marketing page design for a fictional coworking brand and rebuilt it from scratch as a
+                responsive Next.js page: no page builder, no template. A script screenshots both at 1440px and 375px and
+                measures the difference pixel by pixel.
+              </p>
+              <dl className="mt-8 grid grid-cols-3 gap-3">
+                {[
+                  [`${cloneMatch.desktop.match.toFixed(1)}%`, "match at 1440px"],
+                  [`${cloneMatch.mobile.match.toFixed(1)}%`, "match at 375px"],
+                  [`${Math.abs(cloneMatch.desktop.refHeight - cloneMatch.desktop.cloneHeight)} px`, "height drift"],
+                ].map(([v, l]) => (
+                  <div key={l} className="flex min-w-0 flex-col-reverse justify-end rounded-2xl bg-white px-3 py-4 ring-1 ring-slate-200">
+                    <dt className="mt-1 text-xs leading-snug text-muted">{l}</dt>
+                    <dd className="text-xl font-semibold text-emerald-700 tabular-nums sm:text-2xl">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <Link
+                  href="/clone/compare"
+                  prefetch={false}
+                  className="inline-flex min-h-12 items-center justify-center rounded-full bg-brand px-6 py-3 font-semibold whitespace-nowrap text-white shadow-lg shadow-brand/25 transition hover:bg-brand-dark"
+                >
+                  Compare reference vs clone &rarr;
+                </Link>
+                <Link
+                  href="/clone"
+                  prefetch={false}
+                  className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 py-3 font-semibold whitespace-nowrap text-ink ring-1 ring-slate-300 transition hover:ring-slate-400"
+                >
+                  Open the live clone
+                </Link>
+              </div>
+            </div>
+            <div className="grid min-w-0 grid-cols-2 gap-3 sm:gap-4">
+              {(["reference", "clone"] as const).map((k) => (
+                <figure key={k} className="min-w-0">
+                  <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-white shadow-xl shadow-slate-900/10 ring-1 ring-slate-200">
+                    <Image
+                      src={`/images/clone-compare/${k}-desktop.jpg`}
+                      alt={k === "reference" ? "Reference design comp, top of page" : "Next.js clone, top of page"}
+                      width={1440}
+                      height={cloneMatch.desktop.refHeight}
+                      sizes="(min-width: 1024px) 300px, 50vw"
+                      className="absolute inset-x-0 top-0 h-auto w-full"
+                    />
+                  </div>
+                  <figcaption className="mt-2 text-center text-sm font-semibold">
+                    {k === "reference" ? "Reference design" : "Next.js clone"}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Use cases */}
+        <section id="use-cases" className="scroll-mt-20 py-24">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="max-w-2xl">
+              <p className="text-sm font-semibold tracking-wide text-brand uppercase">Use cases</p>
+              <h2 className="mt-3 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+                Projects I can take on for you.
+              </h2>
+            </div>
+            <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {USE_CASES.map(([title, text]) => (
+                <li key={title} className="min-w-0 rounded-3xl bg-white p-7 ring-1 ring-slate-200">
+                  <h3 className="text-lg font-semibold">{title}</h3>
+                  <p className="mt-2 leading-relaxed text-muted">{text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         {/* Process */}
         <section className="bg-slate-50 py-24">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -378,7 +566,7 @@ export default function Home() {
 
       <footer className="border-t border-slate-200">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <p>Ferraro&apos;s is a fictional business. All data is sample data. Photos via Unsplash.</p>
+          <p>Ferraro&apos;s and Fieldhouse are fictional brands. All data is sample data. Photos via Unsplash.</p>
           <p>
             Built by{" "}
             <a href="https://github.com/kennysabangan" className="font-semibold text-ink underline underline-offset-4">
