@@ -1,0 +1,321 @@
+<!doctype html>
+<!--
+  Reference design comp for the "pixel-faithful clone" showcase.
+  Stands in for the Figma export / screenshot a client hands over. It is rendered to PNG
+  (scripts/render-reference.mjs) and the Next.js clone in src/app/clone is built to match it.
+  Fieldhouse Workspace is a fictional brand. Photos: Unsplash.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fieldhouse Workspace (reference comp)</title>
+<style>
+  @font-face {
+    font-family: "InterRef";
+    src: url("../../src/fonts/inter-latin-wght.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: block;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-family: "InterRef", sans-serif; color: #16181d; background: #fff; -webkit-font-smoothing: antialiased; line-height: 1.5; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+
+  .wrap { max-width: 1248px; margin: 0 auto; padding: 0 24px; }
+  .eyebrow { font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #1f5c4a; }
+  .h2 { margin-top: 12px; font-size: 44px; line-height: 50px; font-weight: 600; letter-spacing: -0.03em; text-wrap: balance; }
+  .lead { margin-top: 16px; font-size: 18px; line-height: 28px; color: #4b5563; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 28px; border-radius: 999px; font-size: 16px; line-height: 24px; font-weight: 600; }
+  .btn-primary { background: #1f5c4a; color: #fff; }
+  .btn-secondary { background: #fff; color: #16181d; border: 1px solid #d1d5db; }
+  .check { flex: none; width: 24px; height: 24px; border-radius: 999px; background: #1f5c4a; color: #fff; display: flex; align-items: center; justify-content: center; }
+  .check svg { width: 14px; height: 14px; }
+
+  /* Nav */
+  .nav { height: 80px; display: flex; align-items: center; justify-content: space-between; }
+  .logo { font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.03em; }
+  .logo span { color: #1f5c4a; }
+  .links { display: flex; gap: 36px; font-size: 15px; line-height: 22px; font-weight: 500; color: #4b5563; }
+  .nav .btn { height: 44px; padding: 0 20px; font-size: 15px; line-height: 22px; }
+
+  /* Hero */
+  .hero { padding: 56px 0 96px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: #e8f0ec; color: #1f5c4a; font-size: 14px; line-height: 20px; font-weight: 500; }
+  .pill i { width: 8px; height: 8px; border-radius: 999px; background: #1f5c4a; }
+  h1 { margin-top: 24px; font-size: 64px; line-height: 68px; font-weight: 600; letter-spacing: -0.035em; text-wrap: balance; }
+  .hero p.sub { margin-top: 24px; max-width: 520px; font-size: 19px; line-height: 30px; color: #4b5563; }
+  .ctas { margin-top: 36px; display: flex; gap: 12px; }
+  .proof { margin-top: 36px; display: flex; align-items: center; gap: 14px; font-size: 14px; line-height: 20px; color: #4b5563; }
+  .avatars { display: flex; }
+  .avatars img { width: 36px; height: 36px; border-radius: 999px; border: 2px solid #fff; object-fit: cover; }
+  .avatars img + img { margin-left: -10px; }
+  .proof b { color: #16181d; font-weight: 600; }
+  .hero-media { position: relative; height: 620px; border-radius: 24px; overflow: hidden; }
+  .hero-media img { width: 100%; height: 100%; object-fit: cover; }
+  .float { position: absolute; left: 24px; bottom: 24px; background: #fff; border-radius: 16px; padding: 16px 20px; box-shadow: 0 10px 30px rgba(22, 24, 29, 0.15); }
+  .float small { display: block; font-size: 13px; line-height: 18px; color: #6b7280; }
+  .float strong { display: block; margin-top: 2px; font-size: 18px; line-height: 26px; font-weight: 600; }
+
+  /* Stats */
+  .stats { background: #f6f5f1; padding: 48px 0; }
+  .stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .stat b { display: block; font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -0.03em; }
+  .stat span { display: block; margin-top: 4px; font-size: 15px; line-height: 22px; color: #4b5563; }
+
+  /* Spaces */
+  .section { padding: 112px 0; }
+  .head { max-width: 680px; }
+  .head.center { margin: 0 auto; text-align: center; }
+  .cards { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card { border: 1px solid #e5e7eb; border-radius: 20px; overflow: hidden; background: #fff; }
+  .card img { width: 100%; height: 240px; object-fit: cover; }
+  .card-body { padding: 24px; }
+  .card h3 { font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em; }
+  .card p { margin-top: 8px; font-size: 15px; line-height: 24px; color: #4b5563; }
+  .card .price { margin-top: 20px; font-size: 15px; line-height: 22px; font-weight: 600; color: #1f5c4a; }
+
+  /* Amenities */
+  .tint { background: #f6f5f1; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+  .split-media { height: 520px; border-radius: 24px; overflow: hidden; }
+  .split-media img { width: 100%; height: 100%; object-fit: cover; }
+  .amen { margin-top: 32px; }
+  .amen li { display: flex; gap: 14px; padding: 16px 0; border-top: 1px solid #e2e0d8; }
+  .amen li:last-child { border-bottom: 1px solid #e2e0d8; }
+  .amen b { display: block; font-size: 17px; line-height: 24px; font-weight: 600; }
+  .amen span { display: block; margin-top: 2px; font-size: 15px; line-height: 22px; color: #4b5563; }
+
+  /* Pricing */
+  .plans { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: start; }
+  .plan { position: relative; border: 1px solid #e5e7eb; border-radius: 20px; padding: 32px; background: #fff; }
+  .plan.pop { background: #1f5c4a; border-color: #1f5c4a; color: #fff; }
+  .badge { position: absolute; top: 32px; right: 32px; padding: 4px 12px; border-radius: 999px; background: #d9f99d; color: #1a2e05; font-size: 13px; line-height: 18px; font-weight: 600; }
+  .plan h3 { font-size: 18px; line-height: 26px; font-weight: 600; }
+  .plan .amount { margin-top: 16px; display: flex; align-items: baseline; gap: 6px; }
+  .plan .amount b { font-size: 48px; line-height: 52px; font-weight: 600; letter-spacing: -0.03em; }
+  .plan .amount span { font-size: 16px; line-height: 24px; color: #6b7280; }
+  .plan.pop .amount span, .plan.pop .desc { color: #cfe2d9; }
+  .plan .desc { margin-top: 12px; font-size: 15px; line-height: 24px; color: #4b5563; }
+  .plan ul { margin-top: 24px; padding-top: 24px; border-top: 1px solid #e5e7eb; display: grid; gap: 14px; }
+  .plan.pop ul { border-top-color: rgba(255, 255, 255, 0.2); }
+  .plan li { display: flex; gap: 12px; font-size: 15px; line-height: 24px; }
+  .plan li .check { width: 22px; height: 22px; background: #e8f0ec; color: #1f5c4a; margin-top: 1px; }
+  .plan.pop li .check { background: rgba(255, 255, 255, 0.15); color: #fff; }
+  .plan li .check svg { width: 12px; height: 12px; }
+  .plan .btn { margin-top: 32px; width: 100%; height: 48px; }
+  .plan.pop .btn { background: #fff; color: #1f5c4a; }
+
+  /* Testimonial */
+  .quote-wrap { padding-bottom: 112px; }
+  .quote { background: #f6f5f1; border-radius: 28px; padding: 72px; display: grid; grid-template-columns: 240px 1fr; gap: 56px; align-items: center; }
+  .quote img { width: 240px; height: 240px; border-radius: 20px; object-fit: cover; }
+  .quote blockquote { font-size: 30px; line-height: 42px; font-weight: 500; letter-spacing: -0.015em; }
+  .quote .who { margin-top: 28px; font-size: 17px; line-height: 24px; font-weight: 600; }
+  .quote .role { margin-top: 2px; font-size: 15px; line-height: 22px; color: #4b5563; }
+
+  /* CTA */
+  .cta-wrap { padding-bottom: 112px; }
+  .cta { background: #1f5c4a; border-radius: 28px; padding: 80px; text-align: center; color: #fff; }
+  .cta .h2 { margin: 0 auto; max-width: 640px; }
+  .cta p { margin: 16px auto 0; max-width: 520px; font-size: 18px; line-height: 28px; color: #cfe2d9; }
+  .cta .btn { margin-top: 36px; background: #fff; color: #16181d; }
+
+  /* Footer */
+  footer { border-top: 1px solid #e5e7eb; padding: 56px 0 40px; }
+  .fgrid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; }
+  .fgrid p { margin-top: 12px; max-width: 300px; font-size: 15px; line-height: 24px; color: #4b5563; }
+  .fgrid h4 { font-size: 14px; line-height: 20px; font-weight: 600; }
+  .fgrid ul { margin-top: 14px; display: grid; gap: 10px; font-size: 15px; line-height: 22px; color: #4b5563; }
+  .fbottom { margin-top: 48px; padding-top: 24px; border-top: 1px solid #e5e7eb; display: flex; justify-content: space-between; gap: 16px; font-size: 14px; line-height: 20px; color: #6b7280; }
+
+  @media (max-width: 767px) {
+    .wrap { padding: 0 20px; }
+    .h2 { font-size: 32px; line-height: 38px; }
+    .lead { font-size: 17px; line-height: 26px; }
+    .nav { height: 64px; }
+    .links { display: none; }
+    .nav .btn { height: 40px; padding: 0 16px; font-size: 14px; line-height: 20px; }
+    .hero { grid-template-columns: 1fr; gap: 40px; padding: 24px 0 56px; }
+    h1 { font-size: 40px; line-height: 44px; }
+    .hero p.sub { font-size: 17px; line-height: 27px; }
+    .ctas { flex-direction: column; margin-top: 28px; }
+    .proof { margin-top: 28px; }
+    .hero-media { height: 400px; border-radius: 20px; }
+    .float { left: 16px; bottom: 16px; }
+    .stats { padding: 40px 0; }
+    .stats .wrap { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+    .stat b { font-size: 32px; line-height: 40px; }
+    .section { padding: 72px 0; }
+    .cards { grid-template-columns: 1fr; margin-top: 40px; gap: 20px; }
+    .card img { height: 220px; }
+    .split { grid-template-columns: 1fr; gap: 40px; }
+    .split-media { height: 300px; border-radius: 20px; }
+    .plans { grid-template-columns: 1fr; margin-top: 40px; gap: 20px; }
+    .plan { padding: 28px; }
+    .badge { top: 28px; right: 28px; }
+    .quote-wrap, .cta-wrap { padding-bottom: 72px; }
+    .quote { grid-template-columns: 1fr; padding: 28px; gap: 24px; border-radius: 24px; }
+    .quote img { width: 96px; height: 96px; border-radius: 999px; }
+    .quote blockquote { font-size: 22px; line-height: 32px; }
+    .quote .who { margin-top: 20px; }
+    .cta { padding: 48px 24px; border-radius: 24px; }
+    .fgrid { grid-template-columns: 1fr 1fr; gap: 32px 16px; }
+    .fgrid > div:first-child { grid-column: span 2; }
+    .fbottom { flex-direction: column; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a class="logo" href="#">fieldhouse<span>.</span></a>
+      <nav class="links"><a href="#">Spaces</a><a href="#">Memberships</a><a href="#">Locations</a><a href="#">Stories</a></nav>
+      <a class="btn btn-primary" href="#">Book a tour</a>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="pill"><i></i>Now open in the Riverside District</span>
+        <h1>Work somewhere that works for you.</h1>
+        <p class="sub">Bright desks, quiet focus rooms and a community of local founders. Flexible memberships with no long-term lease.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="#">Book a free tour</a>
+          <a class="btn btn-secondary" href="#">See memberships</a>
+        </div>
+        <div class="proof">
+          <div class="avatars">
+            <img src="../../public/images/clone/portrait-a.jpg" alt="" />
+            <img src="../../public/images/clone/portrait-b.jpg" alt="" />
+            <img src="../../public/images/clone/portrait-c.jpg" alt="" />
+          </div>
+          <span><b>Rated 4.9/5</b> by 380+ members</span>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="../../public/images/clone/hero-workspace.jpg" alt="" />
+        <div class="float"><small>Day pass</small><strong>$25 · walk in today</strong></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="stats">
+    <div class="wrap">
+      <div class="stat"><b>3</b><span>locations downtown</span></div>
+      <div class="stat"><b>1,200+</b><span>active members</span></div>
+      <div class="stat"><b>24/7</b><span>keycard access</span></div>
+      <div class="stat"><b>98%</b><span>renew every month</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Spaces</p>
+        <h2 class="h2">A space for every way you work.</h2>
+        <p class="lead">Drop in for a day, claim a desk of your own, or give your team a private office.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><img src="../../public/images/clone/space-lounge.jpg" alt="" /><div class="card-body"><h3>Lounge &amp; hot desks</h3><p>Grab any open seat, plug in and get going. Coffee and fast Wi-Fi included.</p><p class="price">From $25 / day</p></div></article>
+        <article class="card"><img src="../../public/images/clone/space-meeting.jpg" alt="" /><div class="card-body"><h3>Meeting rooms</h3><p>Rooms for 4 to 16 people with screens and whiteboards. Book by the hour.</p><p class="price">From $30 / hour</p></div></article>
+        <article class="card"><img src="../../public/images/clone/space-desks.jpg" alt="" /><div class="card-body"><h3>Dedicated desks</h3><p>Your own desk, lockable storage and a spot that is waiting for you every day.</p><p class="price">From $349 / month</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint">
+    <div class="wrap split">
+      <div class="split-media"><img src="../../public/images/clone/team-session.jpg" alt="" /></div>
+      <div>
+        <p class="eyebrow">Everything included</p>
+        <h2 class="h2">Show up and do your best work.</h2>
+        <ul class="amen">
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Gigabit Wi-Fi</b><span>Wired backup at every desk.</span></div></li>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Phone booths</b><span>Soundproof booths for calls and interviews.</span></div></li>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Local coffee &amp; snacks</b><span>Roasted two blocks away, refilled all day.</span></div></li>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Member events</b><span>Monthly workshops, lunches and demo nights.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head center">
+        <p class="eyebrow">Memberships</p>
+        <h2 class="h2">Simple pricing, cancel anytime.</h2>
+        <p class="lead">Every plan includes Wi-Fi, coffee, printing and member events.</p>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <h3>Flex</h3>
+          <div class="amount"><b>$199</b><span>/ month</span></div>
+          <p class="desc">10 days a month at any location.</p>
+          <ul>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Any open desk</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>2 hours of meeting rooms</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Weekday access 8am to 8pm</li>
+          </ul>
+          <a class="btn btn-secondary" href="#">Choose Flex</a>
+        </div>
+        <div class="plan pop">
+          <span class="badge">Most popular</span>
+          <h3>Dedicated</h3>
+          <div class="amount"><b>$349</b><span>/ month</span></div>
+          <p class="desc">Your own desk, every day.</p>
+          <ul>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Reserved desk &amp; locker</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>6 hours of meeting rooms</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>24/7 keycard access</li>
+          </ul>
+          <a class="btn" href="#">Choose Dedicated</a>
+        </div>
+        <div class="plan">
+          <h3>Private office</h3>
+          <div class="amount"><b>$890</b><span>/ month</span></div>
+          <p class="desc">Lockable office for teams of 2 to 8.</p>
+          <ul>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Furnished, ready on day one</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>15 hours of meeting rooms</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Business address &amp; mail</li>
+          </ul>
+          <a class="btn btn-secondary" href="#">Talk to us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap quote-wrap">
+    <figure class="quote">
+      <img src="../../public/images/clone/portrait-maya.jpg" alt="" />
+      <div>
+        <blockquote>“We moved our six-person team in on a Monday and were fully set up by lunch. It feels like an office we designed ourselves.”</blockquote>
+        <p class="who">Maya Okafor</p>
+        <p class="role">Co-founder, a local design studio</p>
+      </div>
+    </figure>
+  </div>
+
+  <div class="wrap cta-wrap">
+    <div class="cta">
+      <h2 class="h2">Come see it in person.</h2>
+      <p>Book a 20-minute tour and your first day is on us.</p>
+      <a class="btn" href="#">Book a free tour</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div class="fgrid">
+        <div><a class="logo" href="#">fieldhouse<span>.</span></a><p>Flexible workspace for founders, freelancers and small teams.</p></div>
+        <div><h4>Spaces</h4><ul><li>Hot desks</li><li>Dedicated desks</li><li>Private offices</li></ul></div>
+        <div><h4>Company</h4><ul><li>About</li><li>Locations</li><li>Careers</li></ul></div>
+        <div><h4>Support</h4><ul><li>Help center</li><li>Contact</li><li>Member login</li></ul></div>
+      </div>
+      <div class="fbottom"><span>© 2026 Fieldhouse Workspace. Fictional brand.</span><span>Privacy · Terms</span></div>
+    </div>
+  </footer>
+</body>
+</html>
