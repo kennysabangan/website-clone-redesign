@@ -61,6 +61,86 @@ export const dishes = [
   },
 ];
 
+export type QuoteService = "dinner" | "catering" | "class";
+
+export const services: {
+  id: QuoteService;
+  name: string;
+  short: string;
+  cta: string;
+  desc: string;
+  facts: string[];
+  perPerson: number;
+  min: number;
+  max: number;
+  img: string;
+  alt: string;
+}[] = [
+  {
+    id: "dinner",
+    name: "Private dinners",
+    short: "Private dinner",
+    cta: "Price a private dinner",
+    desc: "The back room is yours for the evening. Pick a three-course set menu and we handle the table, the wine and the timing.",
+    facts: ["10 to 40 guests", "Set menus from $35 per person"],
+    perPerson: 35,
+    min: 10,
+    max: 40,
+    img: "/images/after/event-long-table.jpg",
+    alt: "Long table set with white linen, wildflowers and glassware for a private dinner",
+  },
+  {
+    id: "catering",
+    name: "Catering",
+    short: "Catering",
+    cta: "Price a catered event",
+    desc: "Trays of pasta, antipasti and salads, delivered hot and set up within 10 miles. Serving gear included.",
+    facts: ["15 to 150 guests", "From $18 per person"],
+    perPerson: 18,
+    min: 15,
+    max: 150,
+    img: "/images/after/catering-buffet.jpg",
+    alt: "Catered buffet with chafing dishes and fresh salads",
+  },
+  {
+    id: "class",
+    name: "Pasta classes",
+    short: "Pasta class",
+    cta: "Price a pasta class",
+    desc: "Two hours at our counter: make the dough, roll it, cut it, then sit down and eat it with a glass of wine.",
+    facts: ["6 to 16 guests", "$65 per person, dinner included"],
+    perPerson: 65,
+    min: 6,
+    max: 16,
+    img: "/images/after/pasta-class.jpg",
+    alt: "Friends laughing while cooking together at a kitchen counter",
+  },
+];
+
+export const events = [
+  {
+    title: "The Alvarez rehearsal dinner",
+    kind: "Private dinner, 34 guests",
+    text: "Family-style ragù and branzino in the back room, with a separate gluten-free station so nobody had to ask twice.",
+    img: "/images/after/banquet.jpg",
+    alt: "Banquet table with bright flowers, folded napkins and wine glasses",
+  },
+  {
+    title: "A 50th birthday in the garden",
+    kind: "Catering, 45 guests",
+    text: "Antipasti boards and three pastas, delivered at noon and served by one. The hosts sat down with everyone else.",
+    img: "/images/after/garden-party.jpg",
+    alt: "Guests sharing antipasti boards and wine at a wooden garden table",
+  },
+  {
+    title: "Friday team lunch",
+    kind: "Group booking, 32 guests",
+    text: "One long table on the patio, a fixed price agreed up front, and a single bill at the end.",
+    img: "/images/after/group-dinner.jpg",
+    alt: "A large group eating together at a long patio table",
+  },
+];
+
 export const reviews = [
   {
     quote: "Booked a table for six on my phone in under a minute. The tagliatelle is still the best in town.",

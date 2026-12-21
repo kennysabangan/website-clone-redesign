@@ -1,33 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Fraunces } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["600"],
-});
+const schibsted = Schibsted_Grotesk({ variable: "--font-schibsted", subsets: ["latin"], display: "swap" });
 
 const SITE_URL = "https://kenneth-website-redesign.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Website Cloning & Redesign in Custom Code | Kenneth Sabangan",
+    default: "Website Redesign & Cloning in Next.js | Kenneth Sabangan",
     template: "%s | Kenneth Sabangan",
   },
   description:
-    "Website cloning and redesign in custom code (Next.js) by Kenneth Sabangan: fast, responsive, SEO-ready, no page builders. See a before/after restaurant redesign and a pixel-faithful marketing page clone.",
+    "Kenneth Sabangan rebuilds dated business websites as fast, mobile-first Next.js sites. Compare a legacy restaurant site with its redesign, live, with measured Lighthouse results.",
   authors: [{ name: "Kenneth Sabangan", url: "https://github.com/kennysabangan" }],
   openGraph: {
     type: "website",
     url: SITE_URL,
-    title: "Website Cloning & Redesign in Custom Code | Kenneth Sabangan",
+    title: "Website Redesign & Cloning in Next.js | Kenneth Sabangan",
     description:
-      "Fast, responsive, SEO-ready Next.js sites with no page builders. Before/after redesign and a pixel-faithful clone with a measured pixel match.",
-    images: [{ url: "/images/compare/after-desktop.jpg", width: 1440, height: 900 }],
+      "Drag between a dated business website and its Next.js rebuild, then open both and use them.",
+    images: [{ url: "/images/compare/after-desktop.jpg", width: 2160, height: 1215 }],
   },
 };
 
@@ -40,7 +34,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${fraunces.variable} antialiased`}>
+    <html lang="en" className={`${schibsted.variable} antialiased`}>
       <body className="min-h-dvh">{children}</body>
     </html>
   );
