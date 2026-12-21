@@ -49,17 +49,17 @@ export default function ReservationWidget() {
 
   if (status === "done") {
     return (
-      <div className="rounded-3xl bg-white p-6 text-center shadow-xl ring-1 ring-black/5 sm:p-8" role="status">
+      <div className="rounded-lg bg-white p-6 text-center ring-1 ring-stone-200 sm:p-8" role="status">
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
           <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
             <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </div>
-        <h3 className="mt-4 font-display text-2xl text-espresso">You&apos;re booked, {name.split(" ")[0]}!</h3>
+        <h3 className="mt-4 font-display text-3xl text-espresso">You&apos;re booked, {name.split(" ")[0]}!</h3>
         <p className="mt-2 text-stone-600">
           Table for {party} on {prettyDate} at {time} pm. A confirmation text is on its way to {phone}.
         </p>
-        <p className="mt-4 rounded-xl bg-sand px-4 py-2 text-xs text-stone-600">
+        <p className="mt-4 rounded-md bg-linen px-4 py-2 text-xs text-stone-600">
           Demo only: no reservation was sent.
         </p>
         <button
@@ -78,25 +78,25 @@ export default function ReservationWidget() {
   }
 
   const chip =
-    "min-h-11 rounded-xl border text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tomato";
+    "min-h-12 rounded-md border text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tomato";
 
   return (
-    <form onSubmit={submit} className="rounded-3xl bg-white p-5 shadow-xl ring-1 ring-black/5 sm:p-7" noValidate>
+    <form onSubmit={submit} className="rounded-lg bg-white p-5 ring-1 ring-stone-200 sm:p-7" noValidate>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="font-display text-2xl text-espresso">Reserve a table</h3>
+        <h3 className="font-display text-3xl text-espresso">Reserve a table</h3>
         <p className="text-sm text-stone-600">Takes about 30 seconds</p>
       </div>
 
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
         <label className="block min-w-0">
-          <span className="text-sm font-medium text-stone-700">Date</span>
+          <span className="block text-sm font-medium text-stone-700">Date</span>
           <input
             type="date"
             required
             value={date}
             min={minDate}
             onChange={(e) => setDate(e.target.value)}
-            className="mt-1.5 block h-12 w-full min-w-0 rounded-xl border border-stone-300 bg-white px-3 text-base text-stone-900 focus:border-tomato focus:ring-2 focus:ring-tomato/20 focus:outline-none"
+            className="mt-1.5 block h-12 w-full min-w-0 rounded-md border border-stone-400 bg-white px-3 text-base text-stone-900 focus:border-tomato focus:ring-2 focus:ring-tomato/20 focus:outline-none"
           />
         </label>
         <fieldset className="min-w-0">
@@ -108,7 +108,7 @@ export default function ReservationWidget() {
                 type="button"
                 aria-pressed={party === p}
                 onClick={() => setParty(p)}
-                className={`${chip} ${party === p ? "border-tomato bg-tomato text-white" : "border-stone-300 bg-white text-stone-800 hover:border-stone-400"}`}
+                className={`${chip} ${party === p ? "border-tomato bg-tomato text-white" : "border-stone-400 bg-white text-stone-800 hover:border-stone-600"}`}
               >
                 {p}
               </button>
@@ -134,7 +134,7 @@ export default function ReservationWidget() {
                     ? "cursor-not-allowed border-dashed border-stone-200 bg-stone-50 text-stone-400 line-through"
                     : time === t
                       ? "border-tomato bg-tomato text-white"
-                      : "border-stone-300 bg-white text-stone-800 hover:border-stone-400"
+                      : "border-stone-400 bg-white text-stone-800 hover:border-stone-600"
                 }`}
               >
                 {t}
@@ -147,26 +147,28 @@ export default function ReservationWidget() {
 
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <label className="block min-w-0">
-          <span className="text-sm font-medium text-stone-700">Name</span>
+          <span className="block text-sm font-medium text-stone-700">Name</span>
           <input
             type="text"
             autoComplete="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
+            aria-invalid={error.includes("name")}
             placeholder="Your name"
-            className="mt-1.5 block h-12 w-full min-w-0 rounded-xl border border-stone-300 px-3 text-base text-stone-900 placeholder:text-stone-500 focus:border-tomato focus:ring-2 focus:ring-tomato/20 focus:outline-none"
+            className="mt-1.5 block h-12 w-full min-w-0 rounded-md border border-stone-400 px-3 text-base text-stone-900 placeholder:text-stone-500 focus:border-tomato focus:ring-2 focus:ring-tomato/20 focus:outline-none"
           />
         </label>
         <label className="block min-w-0">
-          <span className="text-sm font-medium text-stone-700">Mobile number</span>
+          <span className="block text-sm font-medium text-stone-700">Mobile number</span>
           <input
             type="tel"
             autoComplete="tel"
             inputMode="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
+            aria-invalid={error.includes("phone")}
             placeholder="(555) 555-0123"
-            className="mt-1.5 block h-12 w-full min-w-0 rounded-xl border border-stone-300 px-3 text-base text-stone-900 placeholder:text-stone-500 focus:border-tomato focus:ring-2 focus:ring-tomato/20 focus:outline-none"
+            className="mt-1.5 block h-12 w-full min-w-0 rounded-md border border-stone-400 px-3 text-base text-stone-900 placeholder:text-stone-500 focus:border-tomato focus:ring-2 focus:ring-tomato/20 focus:outline-none"
           />
         </label>
       </div>
@@ -180,12 +182,12 @@ export default function ReservationWidget() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="mt-5 flex min-h-13 w-full items-center justify-center rounded-full bg-tomato px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-tomato/25 transition hover:bg-tomato-dark disabled:opacity-70"
+        className="mt-5 flex min-h-13 w-full items-center justify-center rounded-md bg-tomato px-6 py-3.5 text-base font-semibold text-white transition hover:bg-tomato-dark disabled:opacity-70"
       >
         {status === "sending" ? "Holding your table…" : `Book table for ${party} at ${time} pm`}
       </button>
       <p className="mt-3 text-center text-xs text-stone-600">
-        Free cancellation up to 2 hours before. Parties of 7+ call {""}
+        Free cancellation up to 2 hours before. Parties of 7+ call{" "}
         <a href="tel:+15550142290" className="font-semibold text-stone-800 underline underline-offset-2">
           (555) 014-2290
         </a>

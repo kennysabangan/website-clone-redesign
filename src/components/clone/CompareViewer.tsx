@@ -25,14 +25,14 @@ function Segmented<T extends string>({
   onChange: (v: T) => void;
 }) {
   return (
-    <div className="inline-flex max-w-full rounded-full bg-slate-100 p-1" role="group" aria-label={label}>
+    <div className="inline-flex max-w-full rounded-md bg-stone-100 p-1" role="group" aria-label={label}>
       {options.map((o) => (
         <button
           key={o.id}
           type="button"
           aria-pressed={value === o.id}
           onClick={() => onChange(o.id)}
-          className={`min-h-10 rounded-full px-3.5 text-sm font-semibold whitespace-nowrap transition sm:px-5 ${
+          className={`min-h-10 rounded-md px-3.5 text-sm font-semibold whitespace-nowrap transition sm:px-5 ${
             value === o.id ? "bg-white text-ink shadow-sm" : "text-muted hover:text-ink"
           }`}
         >
@@ -80,7 +80,7 @@ export default function CompareViewer({ shots }: { shots: Record<Device, ShotInf
   const info = shots[device];
   const src = (kind: "reference" | "clone" | "diff") => `/images/clone-compare/${kind}-${device}.jpg`;
   const frame = device === "mobile" ? "mx-auto w-full max-w-[375px]" : "w-full";
-  const pane = "h-[65vh] min-h-[420px] overflow-y-auto overscroll-contain rounded-2xl bg-white ring-1 ring-slate-200";
+  const pane = "h-[65vh] min-h-[420px] overflow-y-auto overscroll-contain rounded-lg bg-white ring-1 ring-stone-200";
 
   function sync(from: HTMLDivElement | null, to: HTMLDivElement | null) {
     if (!from || !to || syncing.current) return;

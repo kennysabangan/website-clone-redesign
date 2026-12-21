@@ -1,184 +1,160 @@
-# Website Cloning & Redesign in Custom Code
+# Website Redesign Showcase
 
-**Website cloning and redesign in custom code (Next.js), fast, responsive, SEO-ready, no page builders.**
+A dated restaurant website and its Next.js rebuild, side by side and fully working. Built by [Kenneth Sabangan](https://github.com/kennysabangan).
 
-Built by [Kenneth Sabangan](https://github.com/kennysabangan), founder of ScaleSolving LLC.
+**Live demo: https://kenneth-website-redesign.vercel.app**
 
-**Live demo (planned):** https://kenneth-website-redesign.vercel.app
+![Portfolio page with a draggable split between the original 2010 site and the redesign](docs/screenshot-desktop.jpg)
 
-| Page | What it is |
+<img src="docs/screenshot-mobile.jpg" alt="The same comparison on a phone" width="320">
+
+> Ferraro's Trattoria and Fieldhouse Workspace are **fictional businesses**. I built both the original and the redesign for this demo. Reviews, events, prices, names and phone numbers are sample data, and the forms never send anything.
+
+## What to try
+
+| Page | What it shows |
 | --- | --- |
-| [`/`](https://kenneth-website-redesign.vercel.app) | Portfolio page: both showcases, Lighthouse scores, use cases |
-| [`/before`](https://kenneth-website-redesign.vercel.app/before) | Showcase 1: a dated restaurant site, recreated in 2010 style |
-| [`/after`](https://kenneth-website-redesign.vercel.app/after) | Showcase 1: the conversion-focused redesign |
-| [`/clone`](https://kenneth-website-redesign.vercel.app/clone) | Showcase 2: pixel-faithful Next.js clone of a marketing page |
-| [`/clone/compare`](https://kenneth-website-redesign.vercel.app/clone/compare) | Showcase 2: reference vs clone, side by side, swipe and pixel diff |
+| [`/`](https://kenneth-website-redesign.vercel.app) | The comparison, measured results and method |
+| [`/after`](https://kenneth-website-redesign.vercel.app/after) | The redesigned restaurant site |
+| [`/before`](https://kenneth-website-redesign.vercel.app/before) | The original, a faithful 2010-style build |
+| [`/clone/compare`](https://kenneth-website-redesign.vercel.app/clone/compare) | A separate job: a design file rebuilt in Next.js and checked pixel by pixel |
 
-> Ferraro's Trattoria and Fieldhouse Workspace are **fictional brands** made for this demo. All names, reviews, prices, phone numbers and addresses are sample data. No real company's branding, logos or assets are used. Photos are from Unsplash (free license) and stored in `/public/images`.
+The comparison on the home page has three modes:
 
-## Screenshots
+- **Redesigned site** runs the live page in a scaled preview. Scroll it, book a table, request a quote.
+- **Original legacy site** runs the live original the same way.
+- **Split comparison** puts both under one draggable handle (mouse, touch or arrow keys). On larger screens, choosing **Phone** shows the two live sites next to each other.
 
-All screenshots are full pages at **1440px desktop** and **375px mobile**.
+## Before and after
 
-**Portfolio page**
-
-| Desktop 1440 | Mobile 375 |
+| Original | Redesigned |
 | --- | --- |
-| ![Portfolio page at 1440px](docs/landing-desktop.jpg) | ![Portfolio page at 375px](docs/landing-mobile.jpg) |
+| ![Original site: crowded 2010 layout](public/images/compare/before-desktop.jpg) | ![Redesigned site: one photo, one headline, one button](public/images/compare/after-desktop.jpg) |
 
-**Showcase 1: Before vs After**
+Lighthouse 12, mobile preset (mid-range phone, simulated slow 4G, 4x CPU slowdown), local production build, median of 3 runs:
 
-| Before, desktop | After, desktop |
-| --- | --- |
-| ![Before site at 1440px](docs/before-desktop.jpg) | ![After site at 1440px](docs/after-desktop.jpg) |
+| | Original | Redesigned |
+| --- | --- | --- |
+| Largest Contentful Paint | 18.5 s | **2.8 s** |
+| Cumulative Layout Shift | 0.00 | **0.00** |
+| Total Blocking Time | 239 ms | **80 ms** |
+| Page weight | 3.8 MB | **420 KB** |
+| Performance (mobile score) | 71 | **94** |
+| Accessibility | 80 | **100** |
+| Best Practices | 96 | **100** |
+| SEO | 82 | **100** |
 
-| Before, mobile (zoomed-out desktop layout) | After, mobile |
-| --- | --- |
-| ![Before site on a 375px phone](docs/before-mobile.jpg) | ![After site at 375px](docs/after-mobile.jpg) |
+What changed:
 
-**Showcase 2: Pixel-faithful clone**
+| | Original | Redesigned |
+| --- | --- | --- |
+| **Hierarchy** | Nine tabs, a ticker and a sidebar compete | One photo, one headline, one main button |
+| **Phones** | 980px page shrunk to fit, text around 4px | Designed at 390px first, 44px buttons, fixed booking bar |
+| **Images** | Five photos up to 1 MB each, all at once | AVIF or WebP per device, lazy-loaded below the hero |
+| **Menu** | Inside a PDF | Dishes, photos and prices on the page |
+| **Bookings** | By phone, during opening hours | Table booking and event quotes at any hour |
+| **Trust** | Visitor counter and guestbook | Rating in the hero, reviews, recent events |
+| **Search** | No description, "Welcome to Ferraro's!!" title | Descriptive metadata and Restaurant schema |
 
-| Clone, desktop | Clone, mobile |
-| --- | --- |
-| ![Fieldhouse clone at 1440px](docs/clone-desktop.jpg) | ![Fieldhouse clone at 375px](docs/clone-mobile.jpg) |
+## Method
 
-| Reference vs clone, desktop | Reference vs clone, mobile |
-| --- | --- |
-| ![Comparison view at 1440px](docs/compare-desktop.jpg) | ![Comparison view at 375px](docs/compare-mobile.jpg) |
+1. **Rebuild and measure.** Recreate the current site as it is and run Lighthouse on it for an honest baseline.
+2. **Pick the one action.** Bookings, calls or quote requests. Page order, buttons and forms follow from it.
+3. **Design with real content.** Photos, prices and reviews from day one, on a phone screen first.
+4. **Build, test, hand over.** Ship on Vercel, measure again and compare with the baseline.
 
-## Upwork-style use cases
+## The redesigned site
 
-The kinds of jobs this demo is built to show:
+Hero, menu, table booking, services, photo gallery, recent events, reviews, FAQ and footer. The **event quote drawer** has:
 
-- **"Clone my website into custom code."** Move a site off Wix, Squarespace, Webflow or an old WordPress theme into fast, maintainable Next.js that looks the same (Showcase 2).
-- **"Turn my Figma file or screenshot into a website."** Pixel-faithful, responsive build from a design, checked with an automated pixel diff (Showcase 2).
-- **"Redesign my outdated small-business website."** Modern, mobile-first layout with clear calls to action, reviews and online booking (Showcase 1).
-- **"My site is slow and fails Core Web Vitals."** Image optimization, lighter code and better loading, verified with Lighthouse (Showcase 1: Performance 68 to 92).
-- **"Make my site mobile-friendly."** No sideways scrolling, readable text and 44px tap targets on every phone.
-- **"I need a landing page for ads or a launch."** One focused page with a booking, quote or lead form, SEO metadata and structured data.
+- a live estimate that follows the event type, guest count and extras
+- validation for each field, with focus moved to the first problem
+- a confirmation screen that repeats the request
+- keyboard and screen reader support through a native `<dialog>`
 
-## Features
-
-**Showcase 1: before/after redesign** (fictional family restaurant)
-- `/before` recreates a believable 2010 site: fixed 960px table layout, glossy tabs, scrolling ticker, visitor counter, "Flash" gallery and guestbook. It has real 2010 problems on purpose: 1 MB unoptimized photos, missing alt text, tiny low-contrast text, no meta description and phone-only reservations. With no responsive viewport, phones show a zoomed-out desktop page, just like the real thing, without scrolling sideways.
-- `/after` is a conversion-focused redesign: offer bar, sticky nav with one primary action, rating and a live "open now" status in the hero, menu with real prices, reviews, FAQ, hours and location.
-- 30-second reservation widget (date, party size, time, name, phone) with a confirmation screen. Runs in demo mode with no backend or API keys.
-- The portfolio page has a draggable before/after slider (mouse, touch and keyboard) plus Lighthouse score rings and key metrics.
-
-**Showcase 2: pixel-faithful clone** (fictional coworking brand)
-- `design/reference/fieldhouse.html` is the **reference design comp**, a static spec that stands in for the screenshot or Figma file a client sends.
-- `/clone` is the **Next.js rebuild**, written from scratch with Tailwind components, `next/image`, SEO metadata and accessible markup.
-- `scripts/compare-clone.cjs` screenshots both at 1440px and 375px and runs [pixelmatch](https://github.com/mapbox/pixelmatch). Current result: **99.9% pixel match at both sizes, 0 px page-height difference.** The remaining differences come from Next.js re-compressing photos as WebP and from icon anti-aliasing.
-- `/clone/compare` shows the results in three views: side by side with synced scrolling, a swipe slider, and a red-on-gray pixel diff map.
-
-**Across the site**
-- Light mode only, real photos only, no horizontal scroll at 375px, 390px, 768px or 1440px.
-- Static prerendering, responsive images, Open Graph metadata and `Restaurant` JSON-LD.
-
-## Lighthouse results
-
-Lighthouse 12, mobile preset (simulated slow 4G, 4x CPU slowdown), production build, median of 3 runs:
-
-| Page | Performance | Accessibility | Best Practices | SEO |
-| --- | --- | --- | --- | --- |
-| `/before` | 68 | 80 | 96 | 82 |
-| `/after` | 92 | 100 | 100 | 100 |
-| `/clone` | 96 | 100 | 100 | 100 |
-
-The Before page's Largest Contentful Paint is 21.3 s (a 3.7 MB page). The After page's is 3.4 s (0.5 MB). Scores on the deployed Vercel site will vary slightly.
+![Event quote drawer with a live estimate](public/images/compare/quote-drawer.jpg)
 
 ## Tech stack
 
-- [Next.js 16](https://nextjs.org) (App Router, static prerendering)
-- TypeScript
-- Tailwind CSS v4
-- `next/font` (Inter, Fraunces, and a self-hosted Inter for the clone) and `next/image`
-- Playwright + pixelmatch for the clone comparison (dev tooling only)
-- Deploys to Vercel with **zero environment variables**
+- [Next.js 16](https://nextjs.org) App Router, every route prerendered as static HTML
+- React 19 and TypeScript
+- Tailwind CSS 4
+- `next/image` (AVIF and WebP) and `next/font`
+- Playwright and [pixelmatch](https://github.com/mapbox/pixelmatch) for screenshots and the clone check (not project dependencies)
+- Vercel, with no environment variables
+
+Light mode only. All photos are from [Unsplash](https://unsplash.com/license) and stored in the repository.
 
 ## Local setup
 
-Requirements: Node.js 20.9 or newer.
+Requires Node.js 20.9 or newer.
 
 ```bash
 git clone https://github.com/kennysabangan/website-clone-redesign.git
 ```
 
 ```bash
-cd website-clone-redesign
-```
-
-```bash
-npm install
+cd website-clone-redesign && npm install
 ```
 
 ```bash
 npm run dev
 ```
 
-Open http://localhost:3000. To check a production build:
+Then open http://localhost:3000. Before committing:
 
 ```bash
-npm run build && npm start
+npm run lint && npm run build
 ```
 
-### Re-running the clone comparison
+### Refreshing screenshots and numbers
 
-With the production server running on port 3000:
+These need the production server running (`npm run build && npm start`).
 
 ```bash
-npm i --no-save playwright pixelmatch@5 pngjs@7
+npm i --no-save playwright pixelmatch@5 pngjs@7 && npx playwright install chromium
 ```
 
+Comparison images. Rebuild afterwards, since the home page uses them:
+
 ```bash
-npx playwright install chromium
+node scripts/screenshots.cjs
 ```
+
+README screenshots:
+
+```bash
+node scripts/screenshots.cjs docs
+```
+
+Clone match, which updates `/clone/compare`:
 
 ```bash
 node scripts/compare-clone.cjs
 ```
 
-This rewrites the images and `results.json` in `public/images/clone-compare/`. The match percentages on the site are read from that file.
-
-### Re-running Lighthouse
+Lighthouse. Copy the results into `src/lib/audit.ts`:
 
 ```bash
-npx lighthouse http://localhost:3000/after --view
+npx lighthouse@12 http://localhost:3000/after --view
 ```
-
-Then update the numbers in `src/lib/audit.ts`.
-
-### Deploying
-
-Import the repository into Vercel and deploy. No configuration or environment variables are required.
 
 ## Project structure
 
 ```
-design/reference/       # reference design comp for the clone (static HTML spec)
-scripts/compare-clone.cjs
-src/
-  app/
-    page.tsx            # portfolio page with both showcases
-    before/             # 2010-style site (scoped CSS in before.css)
-    after/page.tsx      # redesigned restaurant site
-    clone/page.tsx      # pixel-faithful Next.js clone
-    clone/compare/      # reference vs clone viewer
-  components/
-    landing/CompareSlider.tsx
-    after/ReservationWidget.tsx, OpenStatus.tsx
-    clone/CompareViewer.tsx
-    DemoBar.tsx         # "back to case study" bar on the demo sites
-  fonts/                # self-hosted Inter (SIL Open Font License)
-  lib/                  # sample data, Lighthouse and pixel-match results
-public/images/          # Unsplash photos and comparison screenshots
-docs/                   # README screenshots (1440 desktop, 375 mobile)
+src/app/page.tsx              portfolio page
+src/app/after/                redesigned site
+src/app/before/               original site, with its own scoped CSS
+src/app/clone/                design-to-code page and its comparison viewer
+src/components/landing/       comparison: mode switch, split slider, live previews
+src/components/after/         quote drawer, table booking, open-now status
+src/lib/                      sample content and measured results
+scripts/                      screenshots and pixel comparison
+design/reference/             design file the clone is checked against
 ```
 
 ## Contact
 
-Want this for your business? Email [hello@scalesolving.com](mailto:hello@scalesolving.com).
+Have a site that looks like the original? Send the URL to [hello@scalesolving.com](mailto:hello@scalesolving.com) for a free mini-audit.
 
----
-
-Built by [Kenneth Sabangan](https://github.com/kennysabangan)
+Kenneth Sabangan

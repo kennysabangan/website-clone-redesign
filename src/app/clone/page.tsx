@@ -104,19 +104,19 @@ export default function FieldhouseClone() {
   return (
     <div className="bg-white font-[family-name:var(--font-fieldhouse)] leading-[1.5] text-[#16181d]">
       {/* Demo chrome (hidden in comparison screenshots) */}
-      <div className="demo-bar bg-slate-900 font-sans text-white">
+      <div className="demo-bar border-b border-stone-200 bg-stone-100 font-sans text-ink">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2 text-[13px] leading-5">
           <Link href="/" prefetch={false} className="font-medium underline-offset-4 hover:underline">
             &larr; Back to case study
           </Link>
-          <p className="text-slate-300">
-            Next.js <strong className="text-white">clone</strong>
+          <p className="text-muted">
+            Next.js <strong className="text-ink">clone</strong>
             <span className="hidden sm:inline"> &middot; fictional brand</span>
           </p>
           <Link
             href="/clone/compare"
             prefetch={false}
-            className="rounded-full bg-white/10 px-3 py-0.5 font-medium ring-1 ring-white/20 hover:bg-white/20"
+            className="rounded-full bg-white px-3 py-0.5 font-medium ring-1 ring-stone-300 hover:ring-stone-400"
           >
             Reference vs clone &rarr;
           </Link>
@@ -281,26 +281,26 @@ export default function FieldhouseClone() {
               <div
                 key={p.name}
                 className={`relative min-w-0 rounded-[20px] border p-7 md:p-8 ${
-                  p.popular ? "border-[#1f5c4a] bg-[#1f5c4a] text-white" : "border-[#e5e7eb] bg-white"
+                  p.popular ? "border-[#1f5c4a] bg-[#eef5f1]" : "border-[#e5e7eb] bg-white"
                 }`}
               >
                 {p.popular && (
-                  <span className="absolute top-7 right-7 rounded-full bg-[#d9f99d] px-3 py-1 text-[13px] leading-[18px] font-semibold text-[#1a2e05] md:top-8 md:right-8">
+                  <span className="absolute top-7 right-7 rounded-full bg-[#d9f99d] px-3 py-1 text-[13px] leading-[18px] font-semibold text-[#1a2e05] md:max-lg:static md:max-lg:mb-3 md:max-lg:inline-block lg:top-8 lg:right-8">
                     Most popular
                   </span>
                 )}
                 <h3 className="text-[18px] leading-[26px] font-semibold">{p.name}</h3>
                 <div className="mt-4 flex items-baseline gap-1.5">
                   <b className="text-[48px] leading-[52px] font-semibold tracking-[-0.03em]">{p.price}</b>
-                  <span className={`text-[16px] leading-[24px] ${p.popular ? "text-[#cfe2d9]" : "text-[#6b7280]"}`}>/ month</span>
+                  <span className="text-[16px] leading-[24px] text-[#6b7280]">/ month</span>
                 </div>
-                <p className={`mt-3 text-[15px] leading-[24px] ${p.popular ? "text-[#cfe2d9]" : "text-[#4b5563]"}`}>{p.desc}</p>
-                <ul className={`mt-6 grid gap-[14px] border-t pt-6 ${p.popular ? "border-white/20" : "border-[#e5e7eb]"}`}>
+                <p className="mt-3 text-[15px] leading-[24px] text-[#4b5563]">{p.desc}</p>
+                <ul className={`mt-6 grid gap-[14px] border-t pt-6 ${p.popular ? "border-[#c9ddd3]" : "border-[#e5e7eb]"}`}>
                   {p.features.map((f) => (
                     <li key={f} className="flex gap-3 text-[15px] leading-[24px]">
                       <Check
                         size="h-3 w-3"
-                        className={`mt-px h-[22px] w-[22px] ${p.popular ? "bg-white/15 text-white" : "bg-[#e8f0ec] text-[#1f5c4a]"}`}
+                        className={`mt-px h-[22px] w-[22px] ${p.popular ? "bg-[#1f5c4a] text-white" : "bg-[#e8f0ec] text-[#1f5c4a]"}`}
                       />
                       {f}
                     </li>
@@ -309,7 +309,7 @@ export default function FieldhouseClone() {
                 <a
                   href="#tour"
                   className={`${btn} mt-8 h-12 w-full ${
-                    p.popular ? "bg-white text-[#1f5c4a] hover:bg-[#f0f5f2]" : "border border-[#d1d5db] bg-white text-[#16181d] hover:border-[#9ca3af]"
+                    p.popular ? "bg-[#1f5c4a] text-white hover:bg-[#184a3c]" : "border border-[#d1d5db] bg-white text-[#16181d] hover:border-[#9ca3af]"
                   }`}
                 >
                   {p.cta}
@@ -345,12 +345,12 @@ export default function FieldhouseClone() {
 
       {/* CTA */}
       <div id="tour" className={`${wrap} pb-[72px] md:pb-28`}>
-        <div className="rounded-[24px] bg-[#1f5c4a] px-6 py-12 text-center text-white md:rounded-[28px] md:p-20">
+        <div className="rounded-[24px] bg-[#e8f0ec] px-6 py-12 text-center md:rounded-[28px] md:p-20">
           <h2 className={`${h2Base} mx-auto max-w-[640px]`}>Come see it in person.</h2>
-          <p className="mx-auto mt-4 max-w-[520px] text-[18px] leading-[28px] text-[#cfe2d9]">
+          <p className="mx-auto mt-4 max-w-[520px] text-[18px] leading-[28px] text-[#4b5563]">
             Book a 20-minute tour and your first day is on us.
           </p>
-          <a href="mailto:hello@scalesolving.com?subject=Fieldhouse%20demo" className={`${btn} mt-9 h-[52px] bg-white text-[#16181d] hover:bg-[#f0f5f2]`}>
+          <a href="mailto:hello@scalesolving.com?subject=Fieldhouse%20demo" className={`${btnPrimary} mt-9`}>
             Book a free tour
           </a>
         </div>

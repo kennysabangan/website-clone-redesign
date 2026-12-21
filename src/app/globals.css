@@ -1,23 +1,28 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bodoni), "Bodoni MT", Didot, ui-serif, serif;
+}
+
 @theme {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  /* Portfolio shell */
+  --color-ink: #1c1917;
+  --color-muted: #57534e;
+  --color-line: #e5e2dc;
+  --color-paper: #f7f6f3;
+  --color-brand: #1d5c45;
+  --color-brand-dark: #154634;
+  --color-brand-soft: #e9f1ed;
+  --color-legacy: #a33a20;
 
-  --color-ink: #0f172a;
-  --color-muted: #475569;
-  --color-line: #e2e8f0;
-  --color-brand: #4f46e5;
-  --color-brand-dark: #4338ca;
-  --color-brand-soft: #eef2ff;
-
-  /* Ferraro's (After site) palette */
-  --color-cream: #faf6ef;
-  --color-sand: #f1e9dc;
-  --color-tomato: #b4321f;
+  /* Ferraro's (redesigned site) */
+  --color-linen: #f8f6f2;
+  --color-tomato: #b3311d;
   --color-tomato-dark: #8f2616;
+  --color-tomato-soft: #fbeeea;
   --color-olive: #4d5b2f;
-  --color-espresso: #2b1d14;
+  --color-espresso: #231a15;
 }
 
 :root {
@@ -30,11 +35,56 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 body {
   background: #ffffff;
   color: var(--color-ink);
-  font-family: var(--font-sans);
+  font-family: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
   overflow-wrap: break-word;
+}
+
+:where(a, button, summary, input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+/* Quote drawer: slides in from the right, from the bottom on phones. */
+.drawer {
+  --from: translateY(100%);
+  transform: var(--from);
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    overlay 0.32s allow-discrete,
+    display 0.32s allow-discrete;
+}
+.drawer::backdrop {
+  background: rgb(120 113 108 / 0);
+  transition:
+    background 0.32s,
+    overlay 0.32s allow-discrete,
+    display 0.32s allow-discrete;
+}
+.drawer[open] {
+  transform: none;
+}
+.drawer[open]::backdrop {
+  background: rgb(120 113 108 / 0.45);
+}
+@starting-style {
+  .drawer[open] {
+    transform: var(--from);
+  }
+  .drawer[open]::backdrop {
+    background: rgb(120 113 108 / 0);
+  }
+}
+@media (min-width: 640px) {
+  .drawer {
+    --from: translateX(100%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -43,7 +93,8 @@ body {
   }
   *,
   *::before,
-  *::after {
+  *::after,
+  *::backdrop {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }

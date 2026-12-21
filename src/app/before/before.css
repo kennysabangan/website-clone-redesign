@@ -7,10 +7,10 @@
 
 .legacy {
   min-width: 980px;
-  background-color: #5c1a12;
+  background-color: #ead9ae;
   background-image:
-    repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.12) 0 6px, transparent 6px 12px),
-    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.05) 0 6px, transparent 6px 12px);
+    repeating-linear-gradient(45deg, rgba(160, 60, 30, 0.13) 0 6px, transparent 6px 12px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.35) 0 6px, transparent 6px 12px);
   font-family: Verdana, Geneva, Tahoma, sans-serif;
   font-size: 11px;
   line-height: 1.45;
@@ -31,7 +31,7 @@
   margin: 0 auto;
   background: #fffdf5;
   border: 3px solid #d8b56a;
-  box-shadow: 0 0 18px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 0 18px rgba(90, 40, 10, 0.55);
 }
 
 .legacy #header {
@@ -326,17 +326,17 @@
 }
 
 .legacy #footer {
-  background: #3a0d07;
-  color: #b9a27a;
+  background: #f0e2b8;
+  color: #a08a5c;
   text-align: center;
   font-size: 10px;
   padding: 12px;
   border-top: 4px solid #d8b56a;
 }
 .legacy #footer a {
-  color: #e3c766;
+  color: #a8641c;
 }
 .legacy #footer .webring {
   margin-top: 6px;
-  color: #8a7350;
+  color: #b39d6d;
 }

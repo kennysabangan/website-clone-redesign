@@ -38,16 +38,15 @@ export default function ComparePage() {
 
   return (
     <div className="bg-white text-ink">
-      <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/85 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-stone-200/70 bg-white/85 backdrop-blur-md">
         <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6" aria-label="Main">
           <Link href="/" className="flex min-w-0 items-center gap-2.5">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand text-sm font-bold text-white">KS</span>
             <span className="truncate font-semibold tracking-tight">Kenneth Sabangan</span>
           </Link>
           <Link
             href="/clone"
             prefetch={false}
-            className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-ink px-4 text-sm font-semibold text-white transition hover:bg-slate-700 sm:px-5"
+            className="inline-flex min-h-11 shrink-0 items-center rounded-md bg-brand px-4 text-sm font-semibold text-white transition hover:bg-brand-dark sm:px-5"
           >
             Open live clone
           </Link>
@@ -56,7 +55,7 @@ export default function ComparePage() {
 
       <main>
         <section className="mx-auto max-w-4xl px-4 pt-14 pb-10 text-center sm:px-6 sm:pt-20">
-          <p className="text-sm font-semibold tracking-wide text-brand uppercase">Showcase 2 · Pixel-faithful clone</p>
+          <p className="text-sm font-semibold text-brand">Pixel-faithful clone</p>
           <h1 className="mt-4 text-4xl leading-tight font-semibold tracking-tight text-balance sm:text-5xl">
             Reference vs clone
           </h1>
@@ -66,7 +65,7 @@ export default function ComparePage() {
           </p>
           <dl className="mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4">
             {stats.map((s) => (
-              <div key={s.label} className="flex min-w-0 flex-col-reverse justify-end rounded-2xl bg-slate-50 px-3 py-4 ring-1 ring-slate-200">
+              <div key={s.label} className="flex min-w-0 flex-col-reverse justify-end rounded-lg bg-stone-50 px-3 py-4 ring-1 ring-stone-200">
                 <dt className="mt-1 text-xs leading-snug text-muted">{s.label}</dt>
                 <dd className="text-2xl font-semibold text-emerald-700 tabular-nums">{s.value}</dd>
               </div>
@@ -78,12 +77,12 @@ export default function ComparePage() {
           <CompareViewer shots={cloneMatch} />
         </section>
 
-        <section className="bg-slate-50 py-20">
+        <section className="bg-stone-50 py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">How the clone was built</h2>
             <ol className="mt-10 grid gap-5 md:grid-cols-3">
               {steps.map((s, i) => (
-                <li key={s.title} className="min-w-0 rounded-3xl bg-white p-7 ring-1 ring-slate-200">
+                <li key={s.title} className="min-w-0 rounded-lg bg-white p-7 ring-1 ring-stone-200">
                   <span className="text-sm font-semibold text-brand tabular-nums">0{i + 1}</span>
                   <h3 className="mt-3 text-xl font-semibold">{s.title}</h3>
                   <p className="mt-3 leading-relaxed text-muted">{s.text}</p>
@@ -94,13 +93,13 @@ export default function ComparePage() {
               <Link
                 href="/clone"
                 prefetch={false}
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-brand px-6 py-3 font-semibold text-white hover:bg-brand-dark"
+                className="inline-flex min-h-12 items-center justify-center rounded-md bg-brand px-6 py-3 font-semibold text-white hover:bg-brand-dark"
               >
                 Open the live clone &rarr;
               </Link>
               <Link
                 href="/"
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 py-3 font-semibold text-ink ring-1 ring-slate-300 hover:ring-slate-400"
+                className="inline-flex min-h-12 items-center justify-center rounded-md bg-white px-6 py-3 font-semibold text-ink ring-1 ring-stone-300 hover:ring-stone-400"
               >
                 Back to the case study
               </Link>
@@ -109,7 +108,7 @@ export default function ComparePage() {
         </section>
       </main>
 
-      <footer className="border-t border-slate-200">
+      <footer className="border-t border-stone-200">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>Fieldhouse Workspace is a fictional brand. Photos via Unsplash.</p>
           <p>
