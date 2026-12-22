@@ -1,32 +1,22 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bodoni), "Bodoni MT", Didot, ui-serif, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Garamond, ui-serif, serif;
 }
 
 @theme {
-  /* Portfolio shell */
-  --color-ink: #1c1917;
-  --color-muted: #57534e;
-  --color-line: #e5e2dc;
-  --color-paper: #f7f6f3;
-  --color-brand: #1d5c45;
-  --color-brand-dark: #154634;
-  --color-brand-soft: #e9f1ed;
-  --color-legacy: #a33a20;
-
-  /* Ferraro's (redesigned site) */
-  --color-linen: #f8f6f2;
-  --color-tomato: #b3311d;
-  --color-tomato-dark: #8f2616;
-  --color-tomato-soft: #fbeeea;
-  --color-olive: #4d5b2f;
-  --color-espresso: #231a15;
+  --color-ink: #111111;
+  --color-muted: #5f5f5f;
+  --color-line: #e6e6e6;
+  --color-paper: #faf9f7;
+  --color-brand: #9a3412;
+  --color-brand-dark: #7c2d12;
 }
 
 :root {
   color-scheme: light;
+  --demo-bar: 2.8rem;
 }
 
 html {
@@ -39,52 +29,25 @@ html:has(dialog[open]) {
   overflow: hidden;
 }
 
+/* Set by the inline script in DemoBar when a page runs inside a preview frame. */
+html[data-embedded] {
+  scrollbar-width: none;
+  --demo-bar: 0px;
+}
+html[data-embedded] .demo-bar {
+  display: none;
+}
+
 body {
   background: #ffffff;
   color: var(--color-ink);
-  font-family: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   overflow-wrap: break-word;
 }
 
-:where(a, button, summary, input, select, textarea):focus-visible {
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
   outline: 2px solid var(--color-ink);
   outline-offset: 3px;
-}
-
-/* Quote drawer: slides in from the right, from the bottom on phones. */
-.drawer {
-  --from: translateY(100%);
-  transform: var(--from);
-  transition:
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    overlay 0.32s allow-discrete,
-    display 0.32s allow-discrete;
-}
-.drawer::backdrop {
-  background: rgb(120 113 108 / 0);
-  transition:
-    background 0.32s,
-    overlay 0.32s allow-discrete,
-    display 0.32s allow-discrete;
-}
-.drawer[open] {
-  transform: none;
-}
-.drawer[open]::backdrop {
-  background: rgb(120 113 108 / 0.45);
-}
-@starting-style {
-  .drawer[open] {
-    transform: var(--from);
-  }
-  .drawer[open]::backdrop {
-    background: rgb(120 113 108 / 0);
-  }
-}
-@media (min-width: 640px) {
-  .drawer {
-    --from: translateX(100%);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
