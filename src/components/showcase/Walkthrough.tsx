@@ -1,8 +1,9 @@
 "use client";
 
+import { Pause, Play } from "lucide-react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { EASE } from "@/components/Motion";
+import { QUICK } from "@/components/Motion";
 import { StatusBar } from "./Comparison";
 
 const STEPS = [
@@ -24,8 +25,8 @@ export default function Walkthrough() {
   const reduced = useReducedMotion();
   const [loaded, setLoaded] = useState(false);
   const [active, setActive] = useState(0);
-  const [manual, setManual] = useState(false);
-  const playing = loaded && inView && !manual && !reduced;
+  const [paused, setPaused] = useState(false);
+  const playing = loaded && inView && !paused && !reduced;
 
   useEffect(() => {
     if (!loaded) return;
@@ -40,52 +41,62 @@ export default function Walkthrough() {
 
   return (
     <div ref={root} className="grid items-center gap-10 lg:grid-cols-[1fr_auto] lg:gap-24">
-      <ol className="min-w-0 border-t border-line">
-        {STEPS.map((s, i) => (
-          <li key={s.target} className="relative border-b border-line">
-            <button
-              type="button"
-              aria-expanded={i === active}
-              onClick={() => {
-                setManual(true);
-                setActive(i);
-              }}
-              className={`block w-full cursor-pointer py-4 text-left text-xl font-semibold transition-colors sm:text-2xl lg:py-5 ${
-                i === active ? "text-ink" : "text-[#767676] hover:text-ink"
-              }`}
-            >
-              {s.title}
-            </button>
-            <AnimatePresence initial={false}>
+      <div className="min-w-0">
+        <ol className="border-t border-line">
+          {STEPS.map((s, i) => (
+            <li key={s.target} className="relative border-b border-line">
+              <button
+                type="button"
+                aria-expanded={i === active}
+                onClick={() => {
+                  setPaused(true);
+                  setActive(i);
+                }}
+                className={`block w-full cursor-pointer py-4 text-left text-xl font-semibold transition-colors sm:text-2xl lg:py-5 ${
+                  i === active ? "text-ink" : "text-[#6b7280] hover:text-ink"
+                }`}
+              >
+                {s.title}
+              </button>
+              <AnimatePresence initial={false}>
+                {i === active && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={QUICK}
+                    className="overflow-hidden"
+                  >
+                    <p className="max-w-lg pb-5 text-[17px] leading-relaxed text-muted lg:pb-6">{s.text}</p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
               {i === active && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.4, ease: EASE }}
-                  className="overflow-hidden"
-                >
-                  <p className="max-w-lg pb-5 text-[17px] leading-relaxed text-muted lg:pb-6">{s.text}</p>
-                </motion.div>
+                <motion.span
+                  key={String(playing)}
+                  className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-brand"
+                  initial={{ scaleX: playing ? 0 : 1 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: playing ? STEP_SECONDS : 0, ease: "linear" }}
+                />
               )}
-            </AnimatePresence>
-            {i === active && (
-              <motion.span
-                key={String(playing)}
-                className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-brand"
-                initial={{ scaleX: playing ? 0 : 1 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: playing ? STEP_SECONDS : 0, ease: "linear" }}
-              />
-            )}
-          </li>
-        ))}
-      </ol>
+            </li>
+          ))}
+        </ol>
+        <button
+          type="button"
+          onClick={() => setPaused(!paused)}
+          className="mt-5 inline-flex h-11 cursor-pointer items-center gap-2 rounded border border-line px-4 text-[15px] font-semibold transition-colors hover:border-ink motion-reduce:hidden"
+        >
+          {paused ? <Play size={16} strokeWidth={1.5} aria-hidden="true" /> : <Pause size={16} strokeWidth={1.5} aria-hidden="true" />}
+          {paused ? "Play the tour" : "Pause the tour"}
+        </button>
+      </div>
 
-      <div className="mx-auto max-[359px]:[zoom:0.8] rounded-[44px] bg-ink p-[9px] shadow-[0_18px_50px_rgb(17_17_17/0.16)] lg:mr-16">
+      <div className="mx-auto max-[359px]:[zoom:0.8] rounded-[44px] bg-ink p-[9px] shadow-[0_18px_50px_rgb(17_24_39/0.16)] lg:mr-16">
         <div className="overflow-hidden rounded-[35px] bg-white" style={{ width: 390 * SCALE }}>
           <StatusBar height={44 * SCALE} scale={SCALE} />
-          <div className="relative overflow-hidden bg-[#f4f4f4]" style={{ height: 760 * SCALE }} inert>
+          <div className="relative overflow-hidden bg-paper" style={{ height: 760 * SCALE }} inert>
             {near && (
               <iframe
                 ref={frame}

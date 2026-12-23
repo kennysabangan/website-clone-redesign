@@ -1,17 +1,18 @@
 @import "tailwindcss";
+@source not "../../.claude";
+@source not "../../docs";
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-cormorant), "Cormorant Garamond", Garamond, ui-serif, serif;
 }
 
 @theme {
-  --color-ink: #111111;
-  --color-muted: #5f5f5f;
-  --color-line: #e6e6e6;
-  --color-paper: #faf9f7;
-  --color-brand: #9a3412;
-  --color-brand-dark: #7c2d12;
+  --color-ink: #111827;
+  --color-muted: #4b5563;
+  --color-line: #e5e7eb;
+  --color-paper: #f7f8f9;
+  --color-brand: #b3202c;
+  --color-brand-dark: #8f1622;
 }
 
 :root {
@@ -43,6 +44,16 @@ body {
   color: var(--color-ink);
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   overflow-wrap: break-word;
+}
+
+/* Figures line up. Not set on body: Inter widens hyphens too, which spaces out words like "wood-fired". */
+:where(dd, select, table) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* No single words left alone on the last line. */
+:where(p) {
+  text-wrap: pretty;
 }
 
 :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {

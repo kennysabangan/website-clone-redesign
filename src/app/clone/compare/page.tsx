@@ -4,70 +4,68 @@ import CompareViewer from "@/components/clone/CompareViewer";
 import { cloneMatch } from "@/lib/clone-match";
 
 export const metadata: Metadata = {
-  title: "Reference vs Clone: Pixel-Faithful Next.js Clone",
+  title: "Design and finished page, compared",
   description:
-    "Side-by-side comparison of a marketing page design and its pixel-faithful Next.js clone, with a measured pixel match. Built by Kenneth Sabangan.",
+    "A marketing page design next to the finished website, with a measured match. Built by Kenneth Sabangan.",
 };
 
 const steps = [
   {
-    title: "Measure the reference",
-    text: "Spacing, type scale, colors and breakpoints are pulled from the design (or a live page) into tokens before any code is written.",
+    title: "Measure the design",
+    text: "I take the exact spacing, type sizes and colors from the design before writing any code.",
   },
   {
-    title: "Rebuild in custom code",
-    text: "Semantic Next.js + Tailwind components, optimized images, metadata and accessible markup. No page builder, no template.",
+    title: "Build it by hand",
+    text: "A real website with fast photos, working links and keyboard support. No template and no page builder.",
   },
   {
-    title: "Verify pixel by pixel",
-    text: "An automated script screenshots both at 1440px and 375px and runs a pixel diff, so the match is measured, not eyeballed.",
+    title: "Check every pixel",
+    text: "A script takes a screenshot of both on a desktop and a phone, then counts the pixels that differ.",
   },
 ];
 
 export default function ComparePage() {
   const fmt = (n: number) => `${n.toFixed(1)}%`;
   const stats = [
-    { label: "Pixel match at 1440px", value: fmt(cloneMatch.desktop.match) },
-    { label: "Pixel match at 375px", value: fmt(cloneMatch.mobile.match) },
+    { label: "Match on desktop, 1440px wide", value: fmt(cloneMatch.desktop.match) },
+    { label: "Match on phones, 375px wide", value: fmt(cloneMatch.mobile.match) },
     {
-      label: "Page height drift",
+      label: "Difference in page height",
       value: `${Math.abs(cloneMatch.desktop.refHeight - cloneMatch.desktop.cloneHeight)} px`,
     },
-    { label: "Page builders used", value: "0" },
   ];
 
   return (
     <div className="bg-white text-ink">
-      <header className="sticky top-0 z-40 border-b border-stone-200/70 bg-white/85 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-line bg-white">
         <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6" aria-label="Main">
-          <Link href="/" className="flex min-w-0 items-center gap-2.5">
+          <Link href="/" className="flex min-h-11 min-w-0 items-center">
             <span className="truncate font-semibold tracking-tight">Kenneth Sabangan</span>
           </Link>
           <Link
             href="/clone"
             prefetch={false}
-            className="inline-flex min-h-11 shrink-0 items-center rounded-md bg-brand px-4 text-sm font-semibold text-white transition hover:bg-brand-dark sm:px-5"
+            className="inline-flex min-h-11 shrink-0 items-center rounded-md bg-brand px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-dark sm:px-5"
           >
-            Open live clone
+            Open the page
           </Link>
         </nav>
       </header>
 
       <main>
         <section className="mx-auto max-w-4xl px-4 pt-14 pb-10 text-center sm:px-6 sm:pt-20">
-          <p className="text-sm font-semibold text-brand">Pixel-faithful clone</p>
-          <h1 className="mt-4 text-4xl leading-tight font-semibold tracking-tight text-balance sm:text-5xl">
-            Reference vs clone
+          <h1 className="text-4xl leading-tight font-semibold tracking-tight text-balance sm:text-5xl">
+            From design file to finished page
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-pretty text-muted">
-            The reference is a static design comp for a fictional coworking brand, standing in for the screenshot or
-            Figma file a client sends. The clone is a production Next.js page built from scratch to match it.
+            On one side, a design for a made-up coworking brand, like the Figma file or screenshot a client sends. On
+            the other, the working website I built to match it.
           </p>
-          <dl className="mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4">
+          <dl className="mx-auto mt-10 grid max-w-3xl border-y border-line text-left sm:grid-cols-3 sm:text-center">
             {stats.map((s) => (
-              <div key={s.label} className="flex min-w-0 flex-col-reverse justify-end rounded-lg bg-stone-50 px-3 py-4 ring-1 ring-stone-200">
-                <dt className="mt-1 text-xs leading-snug text-muted">{s.label}</dt>
-                <dd className="text-2xl font-semibold text-emerald-700 tabular-nums">{s.value}</dd>
+              <div key={s.label} className="flex min-w-0 items-center justify-between gap-4 border-b border-line py-3 last:border-b-0 sm:flex-col-reverse sm:justify-end sm:gap-1 sm:border-r sm:border-b-0 sm:px-4 sm:py-5 sm:last:border-r-0">
+                <dt className="text-sm leading-snug text-muted">{s.label}</dt>
+                <dd className="text-2xl font-semibold">{s.value}</dd>
               </div>
             ))}
           </dl>
@@ -77,15 +75,14 @@ export default function ComparePage() {
           <CompareViewer shots={cloneMatch} />
         </section>
 
-        <section className="bg-stone-50 py-20">
+        <section className="border-t border-line bg-paper py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">How the clone was built</h2>
-            <ol className="mt-10 grid gap-5 md:grid-cols-3">
-              {steps.map((s, i) => (
-                <li key={s.title} className="min-w-0 rounded-lg bg-white p-7 ring-1 ring-stone-200">
-                  <span className="text-sm font-semibold text-brand tabular-nums">0{i + 1}</span>
-                  <h3 className="mt-3 text-xl font-semibold">{s.title}</h3>
-                  <p className="mt-3 leading-relaxed text-muted">{s.text}</p>
+            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">How it was built</h2>
+            <ol className="mt-10 grid gap-x-8 gap-y-10 md:grid-cols-3">
+              {steps.map((s) => (
+                <li key={s.title} className="min-w-0 border-t-2 border-ink pt-4">
+                  <h3 className="text-xl font-semibold">{s.title}</h3>
+                  <p className="mt-2.5 leading-relaxed text-muted">{s.text}</p>
                 </li>
               ))}
             </ol>
@@ -93,13 +90,13 @@ export default function ComparePage() {
               <Link
                 href="/clone"
                 prefetch={false}
-                className="inline-flex min-h-12 items-center justify-center rounded-md bg-brand px-6 py-3 font-semibold text-white hover:bg-brand-dark"
+                className="inline-flex min-h-12 items-center justify-center rounded-md bg-brand px-6 py-3 font-semibold text-white transition-colors hover:bg-brand-dark"
               >
-                Open the live clone &rarr;
+                Open the page
               </Link>
               <Link
                 href="/"
-                className="inline-flex min-h-12 items-center justify-center rounded-md bg-white px-6 py-3 font-semibold text-ink ring-1 ring-stone-300 hover:ring-stone-400"
+                className="inline-flex min-h-12 items-center justify-center rounded-md border border-line bg-white px-6 py-3 font-semibold text-ink transition-colors hover:border-ink"
               >
                 Back to the case study
               </Link>
@@ -108,15 +105,10 @@ export default function ComparePage() {
         </section>
       </main>
 
-      <footer className="border-t border-stone-200">
+      <footer className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <p>Fieldhouse Workspace is a fictional brand. Photos via Unsplash.</p>
-          <p>
-            Built by{" "}
-            <a href="https://github.com/kennysabangan" className="font-semibold text-ink underline underline-offset-4">
-              Kenneth Sabangan
-            </a>
-          </p>
+          <p>Fieldhouse Workspace is a fictional brand. Photos from Unsplash.</p>
+          <p className="font-medium text-ink">Built by Kenneth Sabangan, ScaleSolving LLC</p>
         </div>
       </footer>
     </div>

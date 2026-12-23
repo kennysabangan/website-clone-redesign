@@ -13,7 +13,7 @@ const sharp = require(path.join(__dirname, "../node_modules/sharp"));
 const BASE = process.env.BASE_URL || "http://localhost:3000";
 const COMPARE = path.join(__dirname, "../public/images/compare");
 const DOCS = path.join(__dirname, "../docs");
-const desktop = { width: 1280, height: 769 };
+const desktop = { width: 1280, height: 800 };
 
 // `at` is the element a crop starts from, `clip` the crop size in page pixels.
 const crops = [
@@ -40,7 +40,7 @@ const docs = [
 async function open(browser, url, viewport, phone) {
   const context = await browser.newContext({ viewport, deviceScaleFactor: url === "/original" ? 3 : 2, isMobile: phone, hasTouch: phone, reducedMotion: "reduce" });
   const page = await context.newPage();
-  page.setDefaultTimeout(8000);
+  page.setDefaultTimeout(30000);
   await page.goto(BASE + url, { waitUntil: "networkidle" });
   if (url !== "/") await page.addStyleTag({ content: ".demo-bar{display:none!important}" });
   // Scroll through once so lazy photos load and sections reveal.

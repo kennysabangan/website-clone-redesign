@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronsLeftRight } from "lucide-react";
 import {
   animate,
   motion,
@@ -12,7 +13,7 @@ import {
 } from "motion/react";
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
-import { EASE } from "@/components/Motion";
+import { QUICK } from "@/components/Motion";
 
 type Mode = "desktop" | "phone";
 type Size = { width: number; height: number; scale: number };
@@ -21,7 +22,6 @@ type Layout = Record<Mode, Size> & { initial: Mode };
 const PHONE = { width: 390, height: 844, statusBar: 44, bezel: 9 };
 const CHROME = 40;
 const OLD_PAGE_WIDTH = 980;
-const SPRING = { type: "spring", stiffness: 210, damping: 28 } as const;
 
 const clamp = (min: number, n: number, max: number) => Math.min(max, Math.max(min, n));
 
@@ -97,7 +97,7 @@ export default function Comparison({ intro }: { intro: React.ReactNode }) {
     // A mouse click away from the handle brings the handle to the pointer. Touch only drags,
     // so scrolling past the frame never moves it.
     if (e.pointerType === "mouse" && Math.abs(at - split.get()) * box.width > 2800) {
-      animate(split, at, { type: "spring", stiffness: 500, damping: 45 });
+      animate(split, at, QUICK);
       drag.current = { x: e.clientX, from: at };
     } else {
       drag.current = { x: e.clientX, from: split.get() };
@@ -146,7 +146,7 @@ export default function Comparison({ intro }: { intro: React.ReactNode }) {
 
   const labels = (
     <>
-      <motion.span style={{ opacity: oldLabel }} className="rounded-xs border border-[#b9b9b9] bg-white px-2 py-1 text-xs leading-none font-semibold whitespace-nowrap">
+      <motion.span style={{ opacity: oldLabel }} className="rounded-xs border border-[#d1d5db] bg-white px-2 py-1 text-xs leading-none font-semibold whitespace-nowrap">
         Old site (2009)
       </motion.span>
       <motion.span style={{ opacity: newLabel }} className="rounded-xs border border-brand bg-brand px-2 py-1 text-xs leading-none font-semibold whitespace-nowrap text-white">
@@ -163,7 +163,7 @@ export default function Comparison({ intro }: { intro: React.ReactNode }) {
       </div>
 
       <div ref={column} className="relative mt-5 md:mt-6">
-        {!inner && <div className="h-[41rem] rounded-lg bg-[#f4f4f4] sm:h-[calc(clamp(34rem,100svh-14rem,46rem))]" />}
+        {!inner && <div className="h-[41rem] rounded-lg bg-paper sm:h-[calc(clamp(34rem,100svh-14rem,46rem))]" />}
         {inner && layout && (
           <>
             {phone && (
@@ -184,28 +184,28 @@ export default function Comparison({ intro }: { intro: React.ReactNode }) {
                 borderRadius: phone ? 44 : 8,
                 padding: bezel,
               }}
-              transition={SPRING}
-              className={`relative mx-auto max-w-full overflow-hidden shadow-[0_18px_50px_rgb(17_17_17/0.14)] transition-colors duration-300 ${
-                phone ? "bg-ink" : "bg-[#c9c9c9]"
+              transition={QUICK}
+              className={`relative mx-auto max-w-full overflow-hidden shadow-[0_18px_50px_rgb(17_24_39/0.14)] transition-colors duration-200 ${
+                phone ? "bg-ink" : "bg-[#d1d5db]"
               }`}
             >
               <motion.div
                 initial={false}
                 animate={{ borderRadius: phone ? 35 : 7 }}
-                transition={SPRING}
+                transition={QUICK}
                 className="relative flex h-full w-full flex-col overflow-hidden bg-white"
               >
                 {!phone && (
-                  <div className="flex h-10 shrink-0 items-center gap-3 border-b border-[#d8d8d8] bg-[#ececec] px-3">
+                  <div className="flex h-10 shrink-0 items-center gap-3 border-b border-line bg-paper px-3">
                     <span className="hidden gap-1.5 sm:flex" aria-hidden="true">
-                      <i className="size-2.5 rounded-full bg-[#bdbdbd]" />
-                      <i className="size-2.5 rounded-full bg-[#bdbdbd]" />
-                      <i className="size-2.5 rounded-full bg-[#bdbdbd]" />
+                      <i className="size-2.5 rounded-full bg-[#d1d5db]" />
+                      <i className="size-2.5 rounded-full bg-[#d1d5db]" />
+                      <i className="size-2.5 rounded-full bg-[#d1d5db]" />
                     </span>
                     <div className="flex flex-1 items-center justify-between gap-3">
                       {labels}
                     </div>
-                    <span className="pointer-events-none absolute left-1/2 hidden w-72 -translate-x-1/2 rounded bg-white py-1 text-center text-xs text-muted sm:block" aria-hidden="true">
+                    <span className="pointer-events-none absolute left-1/2 hidden w-72 -translate-x-1/2 rounded border border-line bg-white py-1 text-center text-xs text-muted sm:block" aria-hidden="true">
                       www.ferraros-trattoria.example
                     </span>
                   </div>
@@ -228,7 +228,7 @@ export default function Comparison({ intro }: { intro: React.ReactNode }) {
 
                   <motion.div style={{ left }} className="absolute inset-y-0 z-10 w-0">
                     <div className="absolute inset-y-0 -left-px w-0.5 bg-white shadow-[0_0_10px_rgb(0_0_0/0.45)]" />
-                    <motion.div
+                    <div
                       role="slider"
                       tabIndex={0}
                       aria-label="Compare the old site with the new redesign"
@@ -246,16 +246,12 @@ export default function Comparison({ intro }: { intro: React.ReactNode }) {
                         return split.on("change", sync);
                       }}
                       onKeyDown={onKeyDown}
-                      animate={{ scale: dragging ? 1.08 : 1 }}
-                      transition={{ type: "spring", stiffness: 500, damping: 24 }}
                       className={`absolute top-1/2 -mt-6 -ml-6 grid size-12 place-items-center rounded-full bg-white text-ink shadow-[0_2px_14px_rgb(0_0_0/0.35)] ${
                         dragging ? "cursor-grabbing" : "cursor-grab"
                       }`}
                     >
-                      <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M9 7l-5 5 5 5M15 7l5 5-5 5" />
-                      </svg>
-                    </motion.div>
+                      <ChevronsLeftRight size={18} strokeWidth={1.5} aria-hidden="true" />
+                    </div>
                   </motion.div>
                 </div>
               </motion.div>
@@ -267,19 +263,21 @@ export default function Comparison({ intro }: { intro: React.ReactNode }) {
       </div>
 
       <div className="mt-5 flex flex-col justify-center gap-3 sm:flex-row md:mt-6">
-        <SiteLink href="/original">Open old site</SiteLink>
-        <SiteLink href="/redesign">View new site</SiteLink>
+        <SiteLink href="/redesign" primary>View new site</SiteLink>
+        <SiteLink href="/original">View old site</SiteLink>
       </div>
     </div>
   );
 }
 
-function SiteLink({ href, children }: { href: string; children: string }) {
+function SiteLink({ href, primary, children }: { href: string; primary?: boolean; children: string }) {
   return (
     <Link
       href={href}
       prefetch={false}
-      className="inline-flex h-12 items-center justify-center rounded border border-ink px-7 font-semibold transition-colors hover:bg-ink hover:text-white"
+      className={`inline-flex h-12 items-center justify-center rounded border border-ink px-7 font-semibold transition-colors ${
+        primary ? "bg-ink text-white hover:border-brand hover:bg-brand" : "hover:bg-ink hover:text-white"
+      }`}
     >
       {children}
     </Link>
@@ -288,7 +286,7 @@ function SiteLink({ href, children }: { href: string; children: string }) {
 
 function Toggle({ mode, onChange }: { mode: Mode; onChange: (m: Mode) => void }) {
   return (
-    <div role="group" aria-label="Screen size" className="grid shrink-0 grid-cols-2 rounded-md bg-[#ededed] p-1 max-md:w-full">
+    <div role="group" aria-label="Screen size" className="grid shrink-0 grid-cols-2 rounded-md border border-line bg-paper p-1 max-md:w-full">
       {(["desktop", "phone"] as const).map((m) => (
         <button
           key={m}
@@ -297,7 +295,7 @@ function Toggle({ mode, onChange }: { mode: Mode; onChange: (m: Mode) => void })
           onClick={() => onChange(m)}
           className="relative h-11 cursor-pointer rounded px-6 text-[15px] font-semibold"
         >
-          {mode === m && <motion.span layoutId="screen-size" className="absolute inset-0 rounded bg-ink" transition={SPRING} />}
+          {mode === m && <motion.span layoutId="screen-size" className="absolute inset-0 rounded bg-ink" transition={QUICK} />}
           <span className={`relative transition-colors ${mode === m ? "text-white" : "text-ink"}`}>{m === "desktop" ? "Desktop" : "Phone"}</span>
         </button>
       ))}
@@ -337,12 +335,12 @@ function Pair({
       inert
       initial={{ opacity: 0 }}
       animate={{ opacity: active ? 1 : 0 }}
-      transition={{ duration: 0.35 }}
+      transition={QUICK}
       className="pointer-events-none absolute top-0 left-1/2"
       style={{ width, height: height + bar, x: "-50%" }}
     >
       {phone && <StatusBar height={bar} scale={size.scale} />}
-      <div className="relative overflow-hidden bg-[#f4f4f4]" style={{ height }}>
+      <div className="relative overflow-hidden bg-paper" style={{ height }}>
         <Page src="/original" title="Old site from 2009" width={size.width / old} height={size.height / old} scale={size.scale * old} onLoad={onLoad} />
         <motion.div className="absolute inset-0 bg-white" style={{ clipPath }}>
           <Page src="/redesign" title="New redesign" width={size.width} height={size.height} scale={size.scale} onLoad={onLoad} />
@@ -382,9 +380,9 @@ function PhoneNotes({ frame }: { frame: number }) {
   return notes.map(([title, text], i) => (
     <motion.div
       key={title}
-      initial={{ opacity: 0, x: i ? -16 : 16 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.5, delay: 0.25, ease: EASE }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={QUICK}
       className={`absolute top-[34%] hidden w-64 lg:block ${i ? "" : "text-right"}`}
       style={i ? { left: `calc(50% + ${frame / 2 + 64}px)` } : { right: `calc(50% + ${frame / 2 + 64}px)` }}
     >

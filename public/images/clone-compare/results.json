@@ -1,14 +1,14 @@
 {
   "desktop": {
     "match": 99.87,
-    "refHeight": 4679,
-    "cloneHeight": 4679,
+    "refHeight": 4445,
+    "cloneHeight": 4445,
     "width": 1440
   },
   "mobile": {
-    "match": 99.86,
-    "refHeight": 14094,
-    "cloneHeight": 14094,
+    "match": 99.85,
+    "refHeight": 13158,
+    "cloneHeight": 13158,
     "width": 750
   }
 }

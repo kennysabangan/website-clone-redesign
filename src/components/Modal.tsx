@@ -1,7 +1,9 @@
 "use client";
 
+import { X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, type ReactNode } from "react";
+import { QUICK } from "./Motion";
 
 type Props = {
   open: boolean;
@@ -12,7 +14,7 @@ type Props = {
   variant?: "sheet" | "full";
 };
 
-/** Native <dialog> (focus trap, Escape, top layer) with a spring in and out. */
+/** Native <dialog> (focus trap, Escape, top layer) with a short slide in and out. */
 export default function Modal(props: Props) {
   return <AnimatePresence>{props.open && <Dialog {...props} />}</AnimatePresence>;
 }
@@ -50,11 +52,11 @@ function Dialog({ onClose, label, children, variant = "sheet" }: Props) {
       className={`fixed inset-0 z-50 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-transparent p-0 text-ink backdrop:bg-transparent open:flex ${
         full ? "" : "items-end justify-center sm:items-center sm:p-6"
       }`}
-      style={full ? undefined : { backgroundColor: "rgb(17 17 17 / 0.55)" }}
+      style={full ? undefined : { backgroundColor: "rgb(17 24 39 / 0.5)" }}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
+      transition={QUICK}
     >
       <motion.div
         className={
@@ -62,10 +64,10 @@ function Dialog({ onClose, label, children, variant = "sheet" }: Props) {
             ? "flex h-full w-full flex-col overflow-y-auto bg-white"
             : "relative max-h-[94dvh] w-full overflow-y-auto overscroll-contain bg-white sm:max-h-full sm:max-w-[30rem] sm:rounded-lg"
         }
-        initial={full ? { y: -16 } : { y: 48, scale: 0.97 }}
-        animate={{ y: 0, scale: 1 }}
-        exit={full ? { y: -16 } : { y: 32, scale: 0.98 }}
-        transition={{ type: "spring", stiffness: 380, damping: 34 }}
+        initial={{ y: full ? -8 : 16 }}
+        animate={{ y: 0 }}
+        exit={{ y: full ? -8 : 16 }}
+        transition={QUICK}
       >
         {children}
       </motion.div>
@@ -73,12 +75,20 @@ function Dialog({ onClose, label, children, variant = "sheet" }: Props) {
   );
 }
 
+/** Title row that stays in view while a long form scrolls. */
+export function ModalHeader({ title, onClose }: { title: string; onClose: () => void }) {
+  return (
+    <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-white py-2 pr-2 pl-5 sm:pl-6">
+      <h2 className="text-lg font-semibold tracking-[-0.015em]">{title}</h2>
+      <CloseButton onClick={onClose} />
+    </div>
+  );
+}
+
 export function CloseButton({ onClick, label = "Close" }: { onClick: () => void; label?: string }) {
   return (
     <button type="button" onClick={onClick} aria-label={label} className="grid size-11 shrink-0 cursor-pointer place-items-center">
-      <svg viewBox="0 0 20 20" className="size-5" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-        <path d="M4 4l12 12M16 4L4 16" />
-      </svg>
+      <X size={18} strokeWidth={1.5} aria-hidden="true" />
     </button>
   );
 }

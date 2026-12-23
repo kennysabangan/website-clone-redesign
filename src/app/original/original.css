@@ -25,6 +25,23 @@
   border: 4px ridge #b08a45;
 }
 
+/* Narrow desktop windows shrink the page to fit, as phones already do through the viewport tag. */
+@media (max-width: 979px) {
+  .old {
+    zoom: calc(100vw / 980px);
+  }
+}
+
+/* The bar back to the case study is not part of the old site, so it stays readable on phones. */
+@media (max-device-width: 600px) and (min-width: 980px) {
+  .demo-bar:has(+ .old) {
+    zoom: 2.5;
+  }
+  .demo-bar:has(+ .old) p {
+    display: none;
+  }
+}
+
 /* Banner */
 .old #banner {
   position: relative;
@@ -206,7 +223,7 @@
 .old .fine {
   margin-top: 10px;
   color: #6b6250;
-  font-size: 10px;
+  font-size: 11px;
   text-align: center;
 }
 
