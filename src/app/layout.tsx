@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   },
   description:
     "One restaurant, two websites. Drag to compare a 2009 restaurant site with its modern redesign, then browse both. By Kenneth Sabangan, ScaleSolving LLC.",
-  authors: [{ name: "Kenneth Sabangan", url: "https://github.com/kennysabangan" }],
+  authors: [{ name: "Kenneth Sabangan", url: SITE_URL }],
   openGraph: {
     type: "website",
     url: SITE_URL,

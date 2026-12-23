@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import Modal, { CloseButton } from "@/components/Modal";
+import Modal, { ModalHeader } from "@/components/Modal";
 import { TextField } from "./reservation";
 
 export function InquireButton() {
@@ -27,17 +27,14 @@ export function InquireButton() {
         Inquire
       </button>
       <Modal open={open} onClose={close} label="Private event inquiry">
-        <div className="flex items-center justify-between border-b border-line py-2 pr-2 pl-5 sm:pl-6">
-          <h2 className="font-display text-2xl font-semibold">Private events</h2>
-          <CloseButton onClick={close} />
-        </div>
+        <ModalHeader title="Private events" onClose={close} />
         {sent ? (
           <div className="px-5 py-10 sm:px-6" role="status">
-            <p className="font-display text-4xl leading-tight font-medium">Thank you. We&apos;ll be in touch.</p>
+            <p className="text-2xl leading-tight font-semibold tracking-[-0.02em]">Thank you. We&apos;ll be in touch.</p>
             <p className="mt-3 text-muted">
               On a real site this lands in the events inbox. This is a demo, so nothing was sent.
             </p>
-            <button type="button" onClick={close} className={`${button} mt-8 bg-ink hover:bg-[#333]`}>
+            <button type="button" onClick={close} className={`${button} mt-8 bg-ink hover:bg-brand`}>
               Done
             </button>
           </div>
@@ -90,7 +87,7 @@ export function Newsletter() {
         aria-label="Email address"
         placeholder="Email address"
         autoComplete="email"
-        className="h-12 min-w-0 flex-1 rounded-l border border-r-0 border-line px-3 text-base placeholder:text-[#767676] focus-visible:border-ink focus-visible:outline-offset-0"
+        className="h-12 min-w-0 flex-1 rounded-l border border-r-0 border-line px-3 text-base placeholder:text-[#6b7280] focus-visible:border-ink focus-visible:outline-offset-0"
       />
       <button type="submit" className="h-12 cursor-pointer rounded-r-xs bg-ink px-5 font-semibold text-white transition-colors hover:bg-brand">
         Sign up

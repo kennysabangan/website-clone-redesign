@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Check } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -10,22 +11,18 @@ export const metadata: Metadata = {
 };
 
 const wrap = "mx-auto max-w-[1248px] px-5 md:px-6";
-const eyebrow = "text-[14px] leading-[20px] font-semibold tracking-[0.08em] text-[#1f5c4a] uppercase";
-const h2Base =
+const h2 =
   "text-[32px] leading-[38px] font-semibold tracking-[-0.03em] text-balance md:text-[44px] md:leading-[50px]";
-const h2 = `mt-3 ${h2Base}`;
 const lead = "mt-4 text-[17px] leading-[26px] text-[#4b5563] md:text-[18px] md:leading-[28px]";
 const btn =
   "inline-flex items-center justify-center rounded-full px-7 text-[16px] leading-[24px] font-semibold transition-colors";
 const btnPrimary = `${btn} h-[52px] bg-[#1f5c4a] text-white hover:bg-[#184a3c]`;
 const btnSecondary = `${btn} h-[52px] border border-[#d1d5db] bg-white text-[#16181d] hover:border-[#9ca3af]`;
 
-function Check({ className = "", size = "h-[14px] w-[14px]" }: { className?: string; size?: string }) {
+function Tick({ className }: { className: string }) {
   return (
     <span className={`flex flex-none items-center justify-center rounded-full ${className}`} aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className={size}>
-        <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
+      <Check size={16} strokeWidth={1.5} />
     </span>
   );
 }
@@ -94,7 +91,7 @@ const footerCols = [
 
 function Logo() {
   return (
-    <a href="#top" className="text-[22px] leading-[28px] font-bold tracking-[-0.03em]">
+    <a href="#top" className="inline-flex min-h-11 items-center text-[22px] leading-[28px] font-bold tracking-[-0.03em]">
       fieldhouse<span className="text-[#1f5c4a]">.</span>
     </a>
   );
@@ -104,37 +101,30 @@ export default function FieldhouseClone() {
   return (
     <div className="bg-white font-[family-name:var(--font-fieldhouse)] leading-[1.5] text-[#16181d]">
       {/* Demo chrome (hidden in comparison screenshots) */}
-      <div className="demo-bar border-b border-stone-200 bg-stone-100 font-sans text-ink">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2 text-[13px] leading-5">
-          <Link href="/" prefetch={false} className="font-medium underline-offset-4 hover:underline">
-            &larr; Back to case study
+      <aside aria-label="About this demo" className="demo-bar border-b border-line bg-white font-sans text-ink">
+        <div className="flex items-center justify-between gap-x-4 px-4 text-[13px] leading-5 font-medium sm:px-6 lg:px-10">
+          <Link href="/" prefetch={false} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
+            Back to case study
           </Link>
-          <p className="text-muted">
-            Next.js <strong className="text-ink">clone</strong>
-            <span className="hidden sm:inline"> &middot; fictional brand</span>
-          </p>
-          <Link
-            href="/clone/compare"
-            prefetch={false}
-            className="rounded-full bg-white px-3 py-0.5 font-medium ring-1 ring-stone-300 hover:ring-stone-400"
-          >
-            Reference vs clone &rarr;
+          <p className="hidden text-muted sm:block">Demo by Kenneth Sabangan. The brand is fictional.</p>
+          <Link href="/clone/compare" prefetch={false} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
+            Compare with the design
           </Link>
         </div>
-      </div>
+      </aside>
 
       <div id="top" className={wrap}>
         <header className="flex h-16 items-center justify-between md:h-20">
           <Logo />
           <nav aria-label="Main" className="hidden gap-9 text-[15px] leading-[22px] font-medium text-[#4b5563] md:flex">
-            <a href="#spaces" className="hover:text-[#16181d]">Spaces</a>
-            <a href="#pricing" className="hover:text-[#16181d]">Memberships</a>
-            <a href="#footer" className="hover:text-[#16181d]">Locations</a>
-            <a href="#stories" className="hover:text-[#16181d]">Stories</a>
+            <a href="#spaces" className="inline-flex min-h-11 items-center hover:text-[#16181d]">Spaces</a>
+            <a href="#pricing" className="inline-flex min-h-11 items-center hover:text-[#16181d]">Memberships</a>
+            <a href="#footer" className="inline-flex min-h-11 items-center hover:text-[#16181d]">Locations</a>
+            <a href="#stories" className="inline-flex min-h-11 items-center hover:text-[#16181d]">Stories</a>
           </nav>
           <a
             href="#tour"
-            className="inline-flex h-10 items-center justify-center rounded-full bg-[#1f5c4a] px-4 text-[14px] leading-[20px] font-semibold text-white hover:bg-[#184a3c] md:h-11 md:px-5 md:text-[15px] md:leading-[22px]"
+            className="inline-flex h-11 items-center justify-center rounded-full bg-[#1f5c4a] px-4 text-[14px] leading-[20px] font-semibold text-white hover:bg-[#184a3c] md:px-5 md:text-[15px] md:leading-[22px]"
           >
             Book a tour
           </a>
@@ -144,11 +134,7 @@ export default function FieldhouseClone() {
           {/* Hero */}
           <section className="grid grid-cols-1 items-center gap-10 pt-6 pb-14 md:grid-cols-2 md:gap-16 md:pt-14 md:pb-24">
             <div className="min-w-0">
-              <span className="inline-flex items-center gap-2 rounded-full bg-[#e8f0ec] px-[14px] py-1.5 text-[14px] leading-[20px] font-medium text-[#1f5c4a]">
-                <i className="h-2 w-2 rounded-full bg-[#1f5c4a]" aria-hidden="true" />
-                Now open in the Riverside District
-              </span>
-              <h1 className="mt-6 text-[40px] leading-[44px] font-semibold tracking-[-0.035em] text-balance md:text-[64px] md:leading-[68px]">
+              <h1 className="text-[40px] leading-[44px] font-semibold tracking-[-0.035em] text-balance md:text-[64px] md:leading-[68px]">
                 Work somewhere that works for you.
               </h1>
               <p className="mt-6 max-w-[520px] text-[17px] leading-[27px] text-[#4b5563] md:text-[19px] md:leading-[30px]">
@@ -158,23 +144,6 @@ export default function FieldhouseClone() {
               <div className="mt-7 flex flex-col gap-3 md:mt-9 md:flex-row">
                 <a href="#tour" className={btnPrimary}>Book a free tour</a>
                 <a href="#pricing" className={btnSecondary}>See memberships</a>
-              </div>
-              <div className="mt-7 flex items-center gap-[14px] text-[14px] leading-[20px] text-[#4b5563] md:mt-9">
-                <div className="flex">
-                  {["portrait-a", "portrait-b", "portrait-c"].map((p, i) => (
-                    <Image
-                      key={p}
-                      src={`/images/clone/${p}.jpg`}
-                      alt=""
-                      width={36}
-                      height={36}
-                      className={`h-9 w-9 rounded-full border-2 border-white object-cover ${i ? "-ml-2.5" : ""}`}
-                    />
-                  ))}
-                </div>
-                <span>
-                  <b className="font-semibold text-[#16181d]">Rated 4.9/5</b> by 380+ members
-                </span>
               </div>
             </div>
             <div className="relative h-[400px] min-w-0 overflow-hidden rounded-[20px] md:h-[620px] md:rounded-[24px]">
@@ -189,35 +158,17 @@ export default function FieldhouseClone() {
               />
               <div className="absolute bottom-4 left-4 rounded-2xl bg-white px-5 py-4 shadow-[0_10px_30px_rgba(22,24,29,0.15)] md:bottom-6 md:left-6">
                 <small className="block text-[13px] leading-[18px] text-[#6b7280]">Day pass</small>
-                <strong className="mt-0.5 block text-[18px] leading-[26px] font-semibold">$25 · walk in today</strong>
+                <strong className="mt-0.5 block text-[18px] leading-[26px] font-semibold tabular-nums">$25, walk in today</strong>
               </div>
             </div>
           </section>
         </main>
       </div>
 
-      {/* Stats */}
-      <section aria-label="Fieldhouse in numbers" className="bg-[#f6f5f1] py-10 md:py-12">
-        <dl className={`${wrap} grid grid-cols-2 gap-x-4 gap-y-7 md:grid-cols-4 md:gap-6`}>
-          {[
-            ["3", "locations downtown"],
-            ["1,200+", "active members"],
-            ["24/7", "keycard access"],
-            ["98%", "renew every month"],
-          ].map(([n, l]) => (
-            <div key={l} className="flex min-w-0 flex-col-reverse">
-              <dt className="mt-1 block text-[15px] leading-[22px] text-[#4b5563]">{l}</dt>
-              <dd className="block text-[32px] leading-[40px] font-semibold tracking-[-0.03em] md:text-[40px] md:leading-[48px]">{n}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
       {/* Spaces */}
       <section id="spaces" className="scroll-mt-4 py-[72px] md:py-28">
         <div className={wrap}>
           <div className="max-w-[680px]">
-            <p className={eyebrow}>Spaces</p>
             <h2 className={h2}>A space for every way you work.</h2>
             <p className={lead}>Drop in for a day, claim a desk of your own, or give your team a private office.</p>
           </div>
@@ -230,7 +181,7 @@ export default function FieldhouseClone() {
                 <div className="p-6">
                   <h3 className="text-[20px] leading-[28px] font-semibold tracking-[-0.01em]">{s.title}</h3>
                   <p className="mt-2 text-[15px] leading-[24px] text-[#4b5563]">{s.text}</p>
-                  <p className="mt-5 text-[15px] leading-[22px] font-semibold text-[#1f5c4a]">{s.price}</p>
+                  <p className="mt-5 text-[15px] leading-[22px] font-semibold text-[#1f5c4a] tabular-nums">{s.price}</p>
                 </div>
               </article>
             ))}
@@ -239,7 +190,7 @@ export default function FieldhouseClone() {
       </section>
 
       {/* Amenities */}
-      <section className="bg-[#f6f5f1] py-[72px] md:py-28">
+      <section className="bg-paper py-[72px] md:py-28">
         <div className={`${wrap} grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-[72px]`}>
           <div className="relative h-[300px] min-w-0 overflow-hidden rounded-[20px] md:h-[520px] md:rounded-[24px]">
             <Image
@@ -251,12 +202,11 @@ export default function FieldhouseClone() {
             />
           </div>
           <div className="min-w-0">
-            <p className={eyebrow}>Everything included</p>
             <h2 className={h2}>Show up and do your best work.</h2>
             <ul className="mt-8">
               {amenities.map(([t, d]) => (
-                <li key={t} className="flex gap-[14px] border-t border-[#e2e0d8] py-4 last:border-b">
-                  <Check className="h-6 w-6 bg-[#1f5c4a] text-white" />
+                <li key={t} className="flex gap-[14px] border-t border-line py-4 last:border-b">
+                  <Tick className="h-6 w-6 bg-[#1f5c4a] text-white" />
                   <div>
                     <b className="block text-[17px] leading-[24px] font-semibold">{t}</b>
                     <span className="mt-0.5 block text-[15px] leading-[22px] text-[#4b5563]">{d}</span>
@@ -272,7 +222,6 @@ export default function FieldhouseClone() {
       <section id="pricing" className="scroll-mt-4 py-[72px] md:py-28">
         <div className={wrap}>
           <div className="mx-auto max-w-[680px] text-center">
-            <p className={eyebrow}>Memberships</p>
             <h2 className={h2}>Simple pricing, cancel anytime.</h2>
             <p className={lead}>Every plan includes Wi-Fi, coffee, printing and member events.</p>
           </div>
@@ -284,22 +233,16 @@ export default function FieldhouseClone() {
                   p.popular ? "border-[#1f5c4a] bg-[#eef5f1]" : "border-[#e5e7eb] bg-white"
                 }`}
               >
-                {p.popular && (
-                  <span className="absolute top-7 right-7 rounded-full bg-[#d9f99d] px-3 py-1 text-[13px] leading-[18px] font-semibold text-[#1a2e05] md:max-lg:static md:max-lg:mb-3 md:max-lg:inline-block lg:top-8 lg:right-8">
-                    Most popular
-                  </span>
-                )}
                 <h3 className="text-[18px] leading-[26px] font-semibold">{p.name}</h3>
                 <div className="mt-4 flex items-baseline gap-1.5">
-                  <b className="text-[48px] leading-[52px] font-semibold tracking-[-0.03em]">{p.price}</b>
-                  <span className="text-[16px] leading-[24px] text-[#6b7280]">/ month</span>
+                  <b className="text-[48px] leading-[52px] font-semibold tracking-[-0.03em] tabular-nums">{p.price}</b>
+                  <span className="text-[16px] leading-[24px] text-[#4b5563]">/ month</span>
                 </div>
                 <p className="mt-3 text-[15px] leading-[24px] text-[#4b5563]">{p.desc}</p>
                 <ul className={`mt-6 grid gap-[14px] border-t pt-6 ${p.popular ? "border-[#c9ddd3]" : "border-[#e5e7eb]"}`}>
                   {p.features.map((f) => (
                     <li key={f} className="flex gap-3 text-[15px] leading-[24px]">
-                      <Check
-                        size="h-3 w-3"
+                      <Tick
                         className={`mt-px h-[22px] w-[22px] ${p.popular ? "bg-[#1f5c4a] text-white" : "bg-[#e8f0ec] text-[#1f5c4a]"}`}
                       />
                       {f}
@@ -322,7 +265,7 @@ export default function FieldhouseClone() {
 
       {/* Testimonial */}
       <div id="stories" className={`${wrap} pb-[72px] md:pb-28`}>
-        <figure className="grid grid-cols-1 items-center gap-6 rounded-[24px] bg-[#f6f5f1] p-7 md:grid-cols-[240px_1fr] md:gap-14 md:rounded-[28px] md:p-[72px]">
+        <figure className="grid grid-cols-1 items-center gap-6 rounded-[24px] bg-paper p-7 md:grid-cols-[240px_1fr] md:gap-14 md:rounded-[28px] md:p-[72px]">
           <Image
             src="/images/clone/portrait-maya.jpg"
             alt="Portrait of Maya Okafor"
@@ -346,7 +289,7 @@ export default function FieldhouseClone() {
       {/* CTA */}
       <div id="tour" className={`${wrap} pb-[72px] md:pb-28`}>
         <div className="rounded-[24px] bg-[#e8f0ec] px-6 py-12 text-center md:rounded-[28px] md:p-20">
-          <h2 className={`${h2Base} mx-auto max-w-[640px]`}>Come see it in person.</h2>
+          <h2 className={`${h2} mx-auto max-w-[640px]`}>Come see it in person.</h2>
           <p className="mx-auto mt-4 max-w-[520px] text-[18px] leading-[28px] text-[#4b5563]">
             Book a 20-minute tour and your first day is on us.
           </p>
@@ -378,20 +321,9 @@ export default function FieldhouseClone() {
           </div>
           <div className="mt-12 flex flex-col justify-between gap-2 border-t border-[#e5e7eb] pt-6 text-[14px] leading-[20px] text-[#6b7280] md:flex-row md:gap-4">
             <span>© 2026 Fieldhouse Workspace. Fictional brand.</span>
-            <span>Privacy · Terms</span>
           </div>
         </div>
       </footer>
-
-      {/* Demo credit (hidden in comparison screenshots) */}
-      <div className="demo-bar border-t border-slate-200 bg-slate-50 font-sans">
-        <p className="mx-auto max-w-6xl px-4 py-4 text-center text-sm text-slate-600">
-          Pixel-faithful Next.js clone. Built by{" "}
-          <a href="https://github.com/kennysabangan" className="font-semibold text-slate-900 underline underline-offset-4">
-            Kenneth Sabangan
-          </a>
-        </p>
-      </div>
     </div>
   );
 }

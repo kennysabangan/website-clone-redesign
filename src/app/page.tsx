@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FadeUp, Reveal } from "@/components/Motion";
 import Comparison from "@/components/showcase/Comparison";
 import SpeedBars from "@/components/showcase/SpeedBars";
 import Walkthrough from "@/components/showcase/Walkthrough";
@@ -13,8 +12,8 @@ const h2 = "text-[2.1rem] leading-[1.06] font-semibold tracking-[-0.035em] text-
 const OUTCOMES = [
   {
     title: "Loads 4× faster on phones",
-    before: "Photos took ages to appear.",
-    after: "The page is ready almost instantly.",
+    before: "The main photo took 16 seconds to appear.",
+    after: "The main photo appears in under 4 seconds.",
   },
   {
     title: "1-tap table reservations",
@@ -92,16 +91,12 @@ export default function Home() {
           <Comparison
             intro={
               <div className="min-w-0">
-                <FadeUp>
-                  <h1 id="title" className="text-[2.15rem] leading-[1.04] font-semibold tracking-[-0.04em] text-balance sm:text-5xl lg:text-[clamp(2.1rem,3.4vw,2.75rem)]">
-                    Your dated website, rebuilt to win customers.
-                  </h1>
-                </FadeUp>
-                <FadeUp delay={0.1}>
-                  <p className="mt-2.5 text-pretty text-muted sm:text-lg">
-                    One restaurant, two websites. Drag the handle to compare the old 2009 site with the new design.
-                  </p>
-                </FadeUp>
+                <h1 id="title" className="text-[2.15rem] leading-[1.04] font-semibold tracking-[-0.04em] text-balance sm:text-5xl lg:text-[clamp(2.1rem,3.4vw,2.75rem)]">
+                  Your dated website, rebuilt to win customers.
+                </h1>
+                <p className="mt-3 text-pretty text-muted sm:text-lg">
+                  One restaurant, two websites. Drag the handle to compare the old 2009 site with the new design.
+                </p>
               </div>
             }
           />
@@ -109,12 +104,10 @@ export default function Home() {
 
         <section id="results" className="scroll-mt-16 border-t border-line py-20 lg:py-28">
           <div className={wrap}>
-            <Reveal>
-              <h2 className={`${h2} max-w-3xl`}>What the owner gets out of it</h2>
-            </Reveal>
+            <h2 className={`${h2} max-w-3xl`}>What the owner gets out of it</h2>
             <div className="mt-10 border-t border-ink lg:mt-14">
-              {OUTCOMES.map((o, i) => (
-                <Reveal key={o.title} delay={i * 0.08} className="grid gap-x-10 gap-y-4 border-b border-line py-7 lg:grid-cols-[5fr_3.5fr_3.5fr] lg:py-8">
+              {OUTCOMES.map((o) => (
+                <div key={o.title} className="grid gap-x-10 gap-y-4 border-b border-line py-7 lg:grid-cols-[5fr_3.5fr_3.5fr] lg:py-8">
                   <h3 className="text-2xl leading-tight font-semibold tracking-[-0.025em] sm:text-[1.75rem]">{o.title}</h3>
                   <p className="text-[17px] leading-relaxed text-muted">
                     <span className="block text-sm font-semibold">Old</span>
@@ -124,7 +117,7 @@ export default function Home() {
                     <span className="block text-sm font-semibold text-brand">New</span>
                     {o.after}
                   </p>
-                </Reveal>
+                </div>
               ))}
             </div>
             <div className="mt-14 max-w-3xl lg:mt-20">
@@ -135,21 +128,19 @@ export default function Home() {
 
         <section id="walkthrough" className="scroll-mt-16 border-t border-line py-20 lg:py-28">
           <div className={wrap}>
-            <Reveal className="mb-10 max-w-3xl lg:mb-14">
+            <div className="mb-10 max-w-3xl lg:mb-14">
               <h2 className={h2}>Dinner plans, start to finish, on a phone</h2>
-            </Reveal>
+            </div>
             <Walkthrough />
           </div>
         </section>
 
         <section id="changes" className="scroll-mt-16 border-t border-line py-20 lg:py-28">
           <div className={wrap}>
-            <Reveal>
-              <h2 className={`${h2} max-w-3xl`}>What changed, up close</h2>
-            </Reveal>
+            <h2 className={`${h2} max-w-3xl`}>What changed, up close</h2>
             <div className="mt-12 space-y-16 lg:mt-16 lg:space-y-24">
               {CHANGES.map((c) => (
-                <Reveal key={c.id}>
+                <div key={c.id}>
                   <div className="mb-6 grid gap-2 lg:grid-cols-[4fr_8fr] lg:gap-10">
                     <h3 className="text-2xl font-semibold tracking-[-0.025em] sm:text-[1.75rem]">{c.title}</h3>
                     <p className="max-w-2xl text-[17px] leading-relaxed text-muted">{c.text}</p>
@@ -172,7 +163,7 @@ export default function Home() {
                       </figure>
                     ))}
                   </div>
-                </Reveal>
+                </div>
               ))}
             </div>
           </div>
@@ -180,18 +171,14 @@ export default function Home() {
 
         <section id="process" className="scroll-mt-16 border-t border-line py-20 lg:py-28">
           <div className={wrap}>
-            <Reveal>
-              <h2 className={`${h2} max-w-3xl`}>Four steps from dated to booked</h2>
-            </Reveal>
+            <h2 className={`${h2} max-w-3xl`}>Four steps from dated to booked</h2>
             <ol className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
-              {STEPS.map(([title, text], i) => (
+              {STEPS.map(([title, text]) => (
                 <li key={title} className="min-w-0">
-                  <Reveal delay={i * 0.08} className="border-t-2 border-ink pt-4">
-                    <h3 className="text-xl font-semibold tracking-[-0.02em]">
-                      {i + 1}. {title}
-                    </h3>
+                  <div className="border-t-2 border-ink pt-4">
+                    <h3 className="text-xl font-semibold tracking-[-0.02em]">{title}</h3>
                     <p className="mt-2.5 leading-relaxed text-muted">{text}</p>
-                  </Reveal>
+                  </div>
                 </li>
               ))}
             </ol>
@@ -200,8 +187,8 @@ export default function Home() {
 
         <section id="contact" className="border-t border-line py-24 lg:py-36">
           <div className={wrap}>
-            <Reveal>
-              <h2 className="max-w-5xl text-[2.6rem] leading-[1] font-semibold tracking-[-0.045em] text-balance sm:text-6xl lg:text-[5.5rem]">
+            <div>
+              <h2 className="max-w-5xl text-[2.6rem] leading-[1.04] font-semibold tracking-[-0.035em] text-balance sm:text-6xl lg:text-7xl">
                 Have a dated website? Let&apos;s rebuild it.
               </h2>
               <div className="mt-9 flex flex-col gap-x-6 gap-y-4 sm:flex-row sm:items-center lg:mt-12">
@@ -212,14 +199,14 @@ export default function Home() {
                   Send your web address to <span className="font-semibold text-ink">hello@scalesolving.com</span>
                 </p>
               </div>
-            </Reveal>
+            </div>
           </div>
         </section>
       </main>
 
       <footer className="border-t border-line">
         <div className={`${wrap} flex flex-col gap-2 py-8 text-sm leading-relaxed text-muted md:flex-row md:justify-between`}>
-          <p className="font-medium text-ink">Built by Kenneth Sabangan &middot; ScaleSolving LLC</p>
+          <p className="font-medium text-ink">Built by Kenneth Sabangan, ScaleSolving LLC</p>
           <p>Ferraro&apos;s Trattoria is a fictional restaurant. I made both versions. Photos from Unsplash.</p>
         </div>
       </footer>

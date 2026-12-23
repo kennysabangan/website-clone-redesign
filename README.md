@@ -26,7 +26,7 @@ One restaurant, two websites: a 2009 local restaurant site and its modern New Yo
 
 - **Draggable comparison** of two live pages. Works with mouse, touch and arrow keys.
 - **Desktop / Phone switch** that morphs a browser window into a phone. The old page shrinks to fit the phone, as it would on a real one.
-- **Phone walkthrough** that drives the real redesigned site through five steps, from landing to finding the door.
+- **Phone walkthrough** that drives the real redesigned site through five steps, from landing to finding the door, with a pause button.
 - **Working reservations** with party size, calendar and time pickers, open and sold-out times, a confirmation and a calendar file to download.
 - **Full restaurant site**: tabbed menu with prices, photo gallery, private event inquiries, hours, location and newsletter.
 - **Built for everyone**: keyboard support, native dialogs, reduced-motion support, and no sideways scrolling down to 320px.
@@ -37,7 +37,8 @@ One restaurant, two websites: a 2009 local restaurant site and its modern New Yo
 - React 19 and TypeScript
 - Tailwind CSS 4
 - [Motion](https://motion.dev) (formerly Framer Motion)
-- `next/image` and `next/font` (Inter, Cormorant Garamond)
+- `next/image` and `next/font` (Inter)
+- [Lucide](https://lucide.dev) icons
 - Vercel, with no environment variables
 
 All photos are from [Unsplash](https://unsplash.com/license) and stored in `public/photos`.
@@ -84,6 +85,14 @@ Screenshots in this README:
 node scripts/screenshots.cjs docs
 ```
 
+### Screen map
+
+[`docs/SCREEN_MAP.md`](docs/SCREEN_MAP.md) lists every page and state with desktop and phone screenshots. To capture them again and check for errors, broken images and sideways scrolling:
+
+```bash
+node scripts/screen-map.cjs
+```
+
 ### Refreshing the speed numbers
 
 The case study says how long the main photo takes to appear on a mid-range phone with a weak signal. That is the "Largest Contentful Paint" value from Lighthouse's mobile preset, run on the production build. Update `src/lib/speed.ts` if it changes.
@@ -102,7 +111,9 @@ src/components/showcase/    comparison slider, walkthrough, speed bars
 src/components/bistro/      restaurant site: hero, reservations, menu, forms
 src/lib/                    sample content and measured speed
 src/app/clone/              earlier design-to-code exercise, not linked from the case study
-scripts/                    screenshots and the clone check
+scripts/                    screenshots, screen map and the clone check
+docs/                       screen map and README images
+.claude/skills/             design and audit rules for AI coding sessions
 ```
 
 ## Contact

@@ -1,5 +1,6 @@
 "use client";
 
+import { Check } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   createContext,
@@ -12,8 +13,8 @@ import {
   type FormEvent,
   type ReactNode,
 } from "react";
-import Modal, { CloseButton } from "@/components/Modal";
-import { EASE } from "@/components/Motion";
+import Modal, { ModalHeader } from "@/components/Modal";
+import { QUICK } from "@/components/Motion";
 import {
   addDays,
   DEFAULT_TIME,
@@ -106,7 +107,7 @@ export function ReserveButton({ className, children = "Reserve" }: { className?:
 }
 
 const inputClass =
-  "mt-1.5 block h-12 w-full min-w-0 rounded border border-line bg-white px-3 text-base text-ink placeholder:text-[#767676] focus-visible:border-ink focus-visible:outline-offset-0";
+  "mt-1.5 block h-12 w-full min-w-0 rounded border border-line bg-white px-3 text-base text-ink placeholder:text-[#6b7280] focus-visible:border-ink focus-visible:outline-offset-0";
 
 export function TextField({ label, ...rest }: { label: string } & React.ComponentProps<"input">) {
   return (
@@ -137,10 +138,7 @@ function ReserveFlow({ onClose }: { onClose: () => void }) {
 
   return (
     <div>
-      <div className="flex items-center justify-between border-b border-line py-2 pr-2 pl-5 sm:pl-6">
-        <h2 className="font-display text-2xl font-semibold">Reserve a table</h2>
-        <CloseButton onClick={onClose} />
-      </div>
+      <ModalHeader title="Reserve a table" onClose={onClose} />
       <div className="px-5 pt-5 pb-6 sm:px-6">
         <div className="grid grid-cols-2 gap-3">
           <label className="block min-w-0 text-sm font-medium">
@@ -183,15 +181,15 @@ function ReserveFlow({ onClose }: { onClose: () => void }) {
                 aria-pressed={slot === s.time}
                 aria-label={s.soldOut ? `${formatTime(s.time)}, sold out` : undefined}
                 onClick={() => setSlot(s.time)}
-                className={`relative h-11 cursor-pointer rounded border text-sm font-medium whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:border-line disabled:text-[#767676] disabled:line-through ${
-                  slot === s.time ? "border-brand text-white" : "border-[#c9c9c9] hover:border-ink"
+                className={`relative h-11 cursor-pointer rounded border text-sm font-medium whitespace-nowrap tabular-nums transition-colors disabled:cursor-not-allowed disabled:border-line disabled:text-[#6b7280] disabled:line-through ${
+                  slot === s.time ? "border-brand text-white" : "border-[#d1d5db] hover:border-ink"
                 }`}
               >
                 {slot === s.time && (
                   <motion.span
                     layoutId="slot"
                     className="absolute -inset-px rounded bg-brand"
-                    transition={{ type: "spring", stiffness: 500, damping: 34 }}
+                    transition={QUICK}
                   />
                 )}
                 <span className="relative">{formatTime(s.time)}</span>
@@ -206,10 +204,10 @@ function ReserveFlow({ onClose }: { onClose: () => void }) {
               onSubmit={submit}
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
-              transition={{ duration: 0.4, ease: EASE }}
+              transition={QUICK}
               className="-mx-1 overflow-hidden px-1"
             >
-              <p className="mt-6 border-t border-line pt-5 font-display text-xl leading-snug font-semibold text-balance lining-nums">
+              <p className="mt-6 border-t border-line pt-5 text-lg leading-snug font-semibold text-balance">
                 {partyLabel(party)}, {formatDate(date, "long")} at {formatTime(slot)}
               </p>
               <div className="mt-4 grid gap-4 sm:grid-cols-2 [&>:first-child]:sm:col-span-2">
@@ -228,8 +226,11 @@ function ReserveFlow({ onClose }: { onClose: () => void }) {
         </AnimatePresence>
 
         <p className="mt-5 text-sm leading-relaxed text-muted">
-          Coming tonight, or more than eight of you? Call {restaurant.phone}. This is a demo, so nothing is really
-          booked.
+          Coming tonight, or more than eight of you? Call{" "}
+          <a href={restaurant.phoneHref} className="py-3.5 font-semibold whitespace-nowrap text-ink underline underline-offset-4">
+            {restaurant.phone}
+          </a>
+          . This is a demo, so nothing is really booked.
         </p>
       </div>
     </div>
@@ -257,18 +258,10 @@ function Confirmation({
   ];
   return (
     <div className="px-5 pt-10 pb-6 text-center sm:px-8" role="status">
-      <motion.svg viewBox="0 0 64 64" className="mx-auto size-16 text-brand" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-        <motion.circle cx="32" cy="32" r="30" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6, ease: "easeOut" }} />
-        <motion.path
-          d="M20 33.5l8.5 8.5L45 24.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          initial={{ pathLength: 0, opacity: 0 }}
-          animate={{ pathLength: 1, opacity: 1 }}
-          transition={{ duration: 0.4, delay: 0.5, ease: "easeOut" }}
-        />
-      </motion.svg>
-      <h2 className="mt-5 font-display text-4xl font-semibold">Your table is booked</h2>
+      <span className="mx-auto grid size-11 place-items-center rounded-full bg-brand text-white">
+        <Check size={18} strokeWidth={1.5} aria-hidden="true" />
+      </span>
+      <h2 className="mt-5 text-2xl font-semibold tracking-[-0.02em]">Your table is booked</h2>
       <p className="mt-2 text-muted">See you soon. A real site would now email {guest.email}.</p>
       <dl className="mt-7 border-t border-line text-left">
         {rows.map(([k, v]) => (
@@ -289,7 +282,7 @@ function Confirmation({
         <button
           type="button"
           onClick={onClose}
-          className="h-12 cursor-pointer rounded-xs bg-ink font-semibold text-white transition-colors hover:bg-[#333]"
+          className="h-12 cursor-pointer rounded-xs bg-ink font-semibold text-white transition-colors hover:bg-brand"
         >
           Done
         </button>
